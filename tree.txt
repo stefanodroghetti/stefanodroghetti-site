@@ -1,0 +1,89 @@
+.
+├── alipay-qr.png
+├── build.sh
+├── CONTESTO_PROGETTO.md
+├── dashboard.html
+├── dashboard_server.py
+├── data (Copia).json
+├── data.json
+├── embeds.json
+├── favicon.png
+├── fonts
+│   ├── Dosis-Bold.ttf
+│   ├── Dosis-ExtraBold.ttf
+│   ├── Dosis-ExtraLight.ttf
+│   ├── Dosis-Light.ttf
+│   ├── Dosis-Medium.ttf
+│   ├── Dosis-Regular.ttf
+│   ├── Dosis-SemiBold.ttf
+│   ├── NotoSansSC-VariableFont_wght.ttf
+│   └── Questrial-Regular.ttf
+├── Grafica
+│   ├── Dosis
+│   │   ├── Dosis-VariableFont_wght.ttf
+│   │   ├── OFL.txt
+│   │   ├── README.txt
+│   │   └── static
+│   │       ├── Dosis-Bold.ttf
+│   │       ├── Dosis-ExtraBold.ttf
+│   │       ├── Dosis-ExtraLight.ttf
+│   │       ├── Dosis-Light.ttf
+│   │       ├── Dosis-Medium.ttf
+│   │       ├── Dosis-Regular.ttf
+│   │       └── Dosis-SemiBold.ttf
+│   ├── Dosis.zip
+│   ├── grafica-sito-sd.svg
+│   ├── quadrato.jpg
+│   ├── Questrial
+│   │   ├── OFL.txt
+│   │   └── Questrial-Regular.ttf
+│   ├── Questrial.zip
+│   ├── supporto-alipay.svg
+│   ├── supporto-amazon.svg
+│   ├── supporto-liberapay.png
+│   ├── supporto-paypal.svg
+│   ├── supporto-stripe.svg
+│   └── supporto-weixin.svg
+├── _headers
+├── index.html
+├── og-image.jpg
+├── pdf
+│   ├── Linux per totali neofiti.pdf
+│   ├── Mappe gratis per navigatori.pdf
+│   ├── Produzione musicale su Ubuntu 22 e 24.pdf
+│   ├── Produzione Video con Linux.pdf
+│   ├── Ubuntu 22.04 supercompleta.pdf
+│   └── Ubuntu 24.04 supercompleta.pdf
+├── progetti
+│   ├── auto-elettriche
+│   │   ├── chart.min.js
+│   │   └── index.html
+│   └── flashcard-cinesi
+│       ├── data
+│       │   ├── amministrazione.json
+│       │   ├── cibo.json
+│       │   ├── hsk1.json
+│       │   ├── hsk2.json
+│       │   ├── hsk3.json
+│       │   ├── parentela.json
+│       │   ├── sopravvivenza.json
+│       │   └── tecnologia.json
+│       ├── fonts
+│       │   ├── LXGWWenKaiGB-Medium.woff2
+│       │   ├── LXGWWenKaiGB-Regular.woff2
+│       │   └── SUBSET-INFO.txt
+│       ├── index.html
+│       └── subset_fonts.py
+├── _redirects
+├── robots.txt
+├── sitemap.xml
+├── start.sh
+├── style (Copia).css
+├── style.css
+├── tools
+│   └── caroselli
+│       └── index.html
+├── tree.txt
+└── wechat-qr.png
+
+14 directories, 73 files
