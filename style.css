@@ -1,7 +1,9 @@
-/* Reset e Base */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* =========================================================
+   STEFANO DROGHETTI — Neo-Costruttivismo / Bauhaus 2026
+   Principio: Forma, gerarchia, aria, colore come bisturi.
+   Zero dipendenze esterne, solo font locali.
+   ========================================================= */
 
-/* Font locali - sostituiscono Google Fonts */
 @font-face {
     font-family: 'Dosis';
     font-style: normal;
@@ -9,7 +11,6 @@
     font-display: swap;
     src: url('/fonts/Dosis-Regular.ttf') format('truetype');
 }
-
 @font-face {
     font-family: 'Dosis';
     font-style: normal;
@@ -17,7 +18,6 @@
     font-display: swap;
     src: url('/fonts/Dosis-Medium.ttf') format('truetype');
 }
-
 @font-face {
     font-family: 'Dosis';
     font-style: normal;
@@ -25,7 +25,6 @@
     font-display: swap;
     src: url('/fonts/Dosis-SemiBold.ttf') format('truetype');
 }
-
 @font-face {
     font-family: 'Dosis';
     font-style: normal;
@@ -33,7 +32,6 @@
     font-display: swap;
     src: url('/fonts/Dosis-Bold.ttf') format('truetype');
 }
-
 @font-face {
     font-family: 'Questrial';
     font-style: normal;
@@ -42,429 +40,665 @@
     src: url('/fonts/Questrial-Regular.ttf') format('truetype');
 }
 
-/* Sfondo della pagina (più scuro per creare il "frame") */
+:root {
+    --ink: #121212;
+    --ink-soft: #4a4a4a;
+    --ink-muted: #767676;
+    --red: #d90429;
+    --red-hover: #b80322;
+    --paper: #f5f2eb;
+    --paper-deep: #ebe6dc;
+    --surface: #ffffff;
+    --line: rgba(18, 18, 18, 0.14);
+    --line-strong: #121212;
+
+    --font-display: 'Dosis', sans-serif;
+    --font-body: 'Questrial', sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+
+    --max-w: 1120px;
+    --nav-h: 56px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset essenziale */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
 body {
-    font-family: 'Questrial', sans-serif;
-    background-color: #e8e4dc; /* Leggermente più scuro dell'attuale */
-    color: #1a1a1a;
-    line-height: 1.45;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
+    font-family: var(--font-body);
+    background-color: var(--paper-deep);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 2rem 1.5rem calc(var(--nav-h) + 3.5rem);
 }
 
-/* Contenitore principale (la "colonna" del testo) */
+/* Foglio / Contenitore principale */
 main {
-    background-color: #f4f1ea; /* Colore carta attuale */
-    padding: 4rem 3rem;
-    box-shadow: 0 0 40px rgba(0,0,0,0.08); /* Ombra leggera per stacco */
+    max-width: var(--max-w);
+    margin: 0 auto;
+    background-color: var(--paper);
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 64px rgba(18, 18, 18, 0.08);
+    position: relative;
+    counter-reset: sezione;
 }
 
-/* Tipografia */
+/* Dettaglio Bauhaus discreto in alto: sottile barra rossa */
+main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red) 28%, var(--ink) 28%, var(--ink) 100%);
+}
+
+/* =========================================================
+   TIPOGRAFIA
+   ========================================================= */
 h1, h2, h3 {
-    font-family: 'Dosis', sans-serif;
-    font-weight: 600; /* Manteniamo il peso elegante, non nerettone */
+    font-family: var(--font-display);
     text-transform: uppercase;
-    letter-spacing: -0.01em; /* Kerning stretto */
-    line-height: 1.1;
-    color: #111;
-}
-
-h1 {
-    font-size: clamp(2.6rem, 5.2vw, 4rem); /* +30% rispetto a prima */
-    margin-bottom: 0.5rem;
+    color: var(--ink);
+    line-height: 1.05;
 }
 
 h2 {
-    font-size: 2.1rem; /* +30% rispetto a prima */
-    margin-top: 2.5rem; 
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-bottom: 1rem;
-    border-bottom: 2px solid #111;
-    padding-bottom: 0.3rem;
+}
+
+/* Accento geometrico minimo al posto delle sottolineature pesanti */
+h2::before {
+    content: "";
     display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-color: var(--red);
+    flex-shrink: 0;
 }
 
 h3 {
-    font-size: 1.4rem; /* +30% rispetto a prima */
+    font-size: 1.1rem;
     font-weight: 700;
-    margin-top: 1.5rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
     margin-bottom: 0.5rem;
-    color: #d90429;
-    letter-spacing: 0.02em;
-}
-
-.bio p {
-    white-space: pre-line; /* Rispetta i ritorni a capo del testo */
-    margin-bottom: 1.5rem;
 }
 
 p {
     white-space: pre-line;
     margin-bottom: 1rem;
+    max-width: 72ch;
 }
 
-.tagline {
-    font-family: 'Dosis', sans-serif;
-    font-size: 1.3rem;
-    font-weight: 500;
-    font-style: italic;
-    color: #555;
-    margin-bottom: 2rem;
-    letter-spacing: 0;
+.section-desc {
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    margin-bottom: 1.75rem;
+    max-width: 68ch;
 }
 
-.age {
+/* Link testuali: sottolineatura pulita, hover deciso ma elegante */
+a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--line-strong);
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+a:hover {
+    color: var(--red);
+    border-bottom-color: var(--red);
+}
+
+/* =========================================================
+   SEZIONI (ritmo Bauhaus: indice di foglio + stacco netto)
+   ========================================================= */
+section {
+    position: relative;
+    counter-increment: sezione;
+    padding: 4.25rem 0 3.5rem;
+    border-top: 2px solid var(--ink);
+}
+
+section::before {
+    content: "§ " counter(sezione, decimal-leading-zero);
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translateY(-100%);
+    background-color: var(--paper);
+    color: var(--ink-muted);
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+    padding: 0.15rem 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+section::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 48px;
+    height: 4px;
+    background-color: var(--red);
+}
+
+section.bio {
+    border-top: none;
+    padding-top: 0.5rem;
+    padding-bottom: 3.25rem;
+}
+
+section.bio::before,
+section.bio::after {
+    display: none;
+}
+
+/* =========================================================
+   HEADER COSTRUTTIVISTA (fascia piena + freccia equilatera a destra)
+   ========================================================= */
+.site-header {
+    margin-bottom: 2.5rem;
+}
+
+.header-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--ink);
+    padding: 0.65rem 0 0.65rem 1.25rem;
+    overflow: hidden;
+}
+
+.header-band h1 {
+    position: relative;
+    z-index: 2;
+    color: var(--paper);
+    font-size: clamp(1.85rem, 4.6vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Freccia rossa ancorata all'estremità destra, stelo spesso e punta equilatera */
+.header-arrow {
+    --arrow-h: clamp(38px, 5vw, 56px);
+    --head-w: calc(var(--arrow-h) * 0.866);
+    --shaft-h: calc(var(--arrow-h) * 0.56);
+
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: calc(var(--head-w) + 24px);
+    height: var(--arrow-h);
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    transition: transform 0.35s var(--ease);
+}
+
+/* Punta a triangolo equilatero (60°) rivolta verso il titolo */
+.header-arrow::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0;
+    height: 0;
+    border-top: calc(var(--arrow-h) / 2) solid transparent;
+    border-bottom: calc(var(--arrow-h) / 2) solid transparent;
+    border-right: var(--head-w) solid var(--red);
+}
+
+/* Stelo spesso ancorato al bordo destro della fascia nera */
+.header-arrow::after {
+    content: "";
+    flex: 1 1 auto;
+    height: var(--shaft-h);
+    margin-left: -1px;
+    background-color: var(--red);
+}
+
+.header-band:hover .header-arrow {
+    transform: translateX(-6px);
+}
+
+/* Linea nera spessa sotto il titolo */
+.header-rule {
+    height: 6px;
+    background-color: var(--ink);
+    width: 100%;
+    margin: 0.85rem 0 1.35rem;
+}
+
+.site-header .tagline {
+    font-family: var(--font-body);
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: var(--ink);
+    line-height: 1.35;
+    border-left: 4px solid var(--red);
+    padding-left: 1.15rem;
+    margin: 0;
+    max-width: 56ch;
+}
+
+/* =========================================================
+   BIO
+   ========================================================= */
+.bio p {
+    font-size: 1.08rem;
+    line-height: 1.72;
+    max-width: 68ch;
+}
+
+.bio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+    font-family: var(--font-display);
     font-size: 0.9rem;
-    color: #888;
-    font-style: italic;
-    margin-top: -0.5rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
 }
 
-/* Sezioni specifiche */
-.manifesto {
-    border-left: 4px solid #d90429;
-    padding-left: 1.5rem;
-    margin: 2rem 0;
+.bio-meta a {
+    border-bottom: 1px dashed var(--ink-muted);
+    color: var(--ink-soft);
+    font-weight: 600;
 }
 
-/* Stile Prompt (identico agli Eventi) */
+.bio-meta a:hover {
+    color: var(--red);
+    border-bottom-color: var(--red);
+}
+
+/* =========================================================
+   GUIDE PDF & DIVAGAZIONI
+   ========================================================= */
+.guide-intro,
+.prompt-intro {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 2.25rem 0 1rem;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.guide-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ink);
+    padding: 1.15rem 1.25rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.guide-box:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+    border-left-color: var(--red);
+    box-shadow: 0 8px 24px rgba(18, 18, 18, 0.08);
+    color: var(--ink);
+}
+
+.guide-icon {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.15rem;
+}
+
+.guide-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+}
+
+.guide-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+}
+
+/* =========================================================
+   PROMPT AI
+   ========================================================= */
+.prompt-grid {
+    display: grid;
+    gap: 1.25rem;
+}
+
 .prompt-item {
-    margin: 1.5rem 0;
-    padding: 1.2rem;
-    background-color: #fff;
-    border: 2px solid #111;
-    box-shadow: 4px 4px 0 #111;
-    border-left: 4px solid #d90429; /* Dettaglio rosso */
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--red);
+    padding: 1.25rem 1.4rem;
+    transition: border-color 0.2s var(--ease);
+}
+
+.prompt-item:hover {
+    border-color: rgba(18, 18, 18, 0.35);
+    border-top-color: var(--red);
+}
+
+.prompt-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
 }
 
 .prompt-item h3 {
-    margin-top: 0;
-    margin-bottom: 0.8rem;
-    font-size: 1.1rem;
-    color: #d90429;
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--ink);
+}
+
+.copy-btn {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background-color: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0.4rem 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), transform 0.15s var(--ease);
+}
+
+.copy-btn:hover {
+    background-color: var(--red);
+}
+
+.copy-btn.copied {
+    background-color: var(--red);
+}
+
+.prompt-desc {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.9rem;
 }
 
 .prompt-box {
-    background-color: transparent; /* Via il nero */
-    padding: 0;
-    border: none;
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
 }
 
 .prompt-box code {
     display: block;
     white-space: pre-wrap;
-    color: #1a1a1a; /* Testo scuro */
-    font-family: 'Courier New', monospace;
-    font-size: 0.95rem;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   LISTE PULITE
+   ========================================================= */
+.clean-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0 2.5rem;
+}
+
+.clean-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.clean-list li a {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-bottom: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.clean-list li a::before {
+    content: "■";
+    color: var(--red);
+    font-size: 0.65rem;
+    transition: transform 0.2s var(--ease);
+}
+
+.clean-list li a:hover::before {
+    transform: scale(1.3);
+}
+
+.link-desc {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
     line-height: 1.5;
 }
 
-.prompt-desc {
+.social-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.social-list a {
+    display: inline-block;
+    font-family: var(--font-display);
     font-size: 0.95rem;
-    color: #555;
-    margin-bottom: 0.8rem;
-    font-style: italic;
-}
-
-/* Liste e Link */
-ul { list-style: none; padding-left: 0; }
-li {
-    margin-bottom: 0.8rem;
-    font-size: 1.05rem;
-    position: relative;
-    padding-left: 1.2rem;
-}
-li::before {
-    content: "■";
-    color: #d90429;
-    position: absolute;
-    left: 0;
-    font-size: 0.7rem;
-    top: 0.35rem;
-}
-
-a {
-    color: #111;
-    text-decoration: none;
-    border-bottom: 1px solid #111;
-    transition: all 0.2s ease;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.55rem 1.15rem;
+    background-color: var(--surface);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
 }
-a:hover {
-    background-color: #d90429;
+
+.social-list a:hover {
+    background-color: var(--red);
+    border-color: var(--red);
     color: #fff;
-    border-bottom-color: #d90429;
+    transform: translateY(-2px);
 }
 
-/* Eventi */
+/* =========================================================
+   EVENTI
+   ========================================================= */
+.events-group-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    margin: 1.75rem 0 0.75rem;
+}
+
 .event {
-    margin: 1rem 0;
-    padding: 1.2rem;
-    background-color: #fff;
-    border: 2px solid #111;
-    box-shadow: 4px 4px 0 #111;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0.5rem 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
 }
-.event.future { border-left: 4px solid #d90429; }
-.event.past { opacity: 0.5; box-shadow: none; border-style: dashed; }
 
-/* Griglia Supporto */
+.event-date {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.event.past {
+    opacity: 0.65;
+}
+
+.event.past .event-date {
+    color: var(--ink-muted);
+}
+
+.event-body strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+}
+
+/* =========================================================
+   SUPPORTO
+   ========================================================= */
 .support-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
 }
+
 .support-box {
-    background-color: #fff;
-    border: 2px solid #111;
-    padding: 1.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1.15rem 0.9rem;
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
-    transition: transform 0.2s ease;
-    overflow: hidden;
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    cursor: pointer;
 }
+
 .support-box:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 #111;
+    transform: translateY(-3px);
+    border-color: var(--ink);
+    box-shadow: 0 10px 24px rgba(18, 18, 18, 0.08);
 }
+
 .support-box h3 {
-    font-size: 1.3rem;
-    color: #111;
-    margin: 0;
-    border-bottom: 2px solid #d90429;
-    padding-bottom: 0.3rem;
-}
-.support-desc { font-size: 0.95rem; color: #555; flex-grow: 1; }
-.support-link {
-    display: inline-block;
-    background-color: #111;
-    color: #fff;
-    padding: 0.6rem 1.2rem;
-    text-align: center;
-    border: none;
-    text-decoration: none;
-    font-family: 'Dosis', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 0.9rem;
-}
-.support-link:hover { background-color: #d90429; color: #fff; }
-.support-iframe { width: 100%; display: flex; justify-content: center; }
-.support-iframe iframe, .support-iframe form { max-width: 100%; border: none; }
-
-/* Footer */
-footer {
-    margin-top: 4rem;
-    padding-top: 1.5rem;
-    border-top: 2px solid #111;
     font-size: 0.85rem;
-    color: #555;
+    letter-spacing: 0.08em;
     text-align: center;
-    font-family: 'Dosis', sans-serif;
-    letter-spacing: 0.05em;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
 }
 
-/* Scroll fluido */
-html {
-    scroll-behavior: smooth;
-}
-
-.site-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.site-nav li {
-    margin-bottom: 0.8rem;
-    padding-left: 0;
-    position: relative;
-}
-
-.site-nav li::before {
-    content: none; /* Rimuove il quadratino rosso delle liste normali */
-}
-
-.site-nav a {
-    font-family: 'Dosis', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #555;
-    text-decoration: none;
-    border-bottom: none;
-    transition: all 0.2s ease;
-    display: inline-block;
-    padding-left: 0;
-}
-
-.site-nav a:hover {
-    color: #d90429;
-    padding-left: 8px;
-    background-color: transparent;
-}
-
-/* Trattino rosso al hover */
-.site-nav a::before {
-    content: "—";
-    color: #d90429;
-    opacity: 0;
-    margin-right: 4px;
-    transition: opacity 0.2s ease;
-}
-
-.site-nav a:hover::before {
-    opacity: 1;
-}
-
-/* =========================================
-   MENU UNIVERSALE - Barra fissa in basso
-   (desktop e mobile, stile banda da manifesto)
-   ========================================= */
-.site-nav {
-    position: fixed;
-    top: auto;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: #111;
-    border-top: 3px solid #d90429;  /* Il filetto rosso da poster */
-    padding: 0.7rem 0;
-    z-index: 1000;
-    box-shadow: 0 -4px 14px rgba(0,0,0,0.25);
-}
-
-.site-nav ul {
-    display: flex;
-    flex-wrap: wrap;          /* I link vanno a capo invece di scorrere */
-    justify-content: center;
-    gap: 0.5rem 2.2rem;
-    list-style: none;
-    margin: 0 auto;
-    padding: 0.4rem 1.5rem;
-    max-width: 100%;
-}
-
-.site-nav ul::-webkit-scrollbar { display: none; }
-
-.site-nav li {
-    margin: 0;
-    padding: 0;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.site-nav li::before { content: none; }
-
-.site-nav a {
-    font-family: 'Dosis', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #f4f1ea;
-    text-decoration: none;
-    border-bottom: none;
-    padding: 0;
-    background: transparent;
-}
-
-.site-nav a::before { content: none; }
-
-.site-nav a:hover {
-    color: #d90429;
-    background: transparent;
-    padding: 0;
-}
-
-/* Spazio in fondo: la barra non deve coprire il footer */
-body { padding-bottom: 4.5rem; }
-
-}
-
-/* Descrizioni sotto i link */
-.link-desc {
-    display: block;
-    font-size: 0.9rem;
-    color: #666;
-    font-style: italic;
-    margin-top: 0.3rem;
-    font-weight: normal;
-}
-
-li a {
-    font-weight: 700;
-    text-decoration: none;
-    border-bottom: 1px solid #111;
-}
-
-li a:hover {
-    background-color: #d90429;
-    color: #fff;
-}
-
-/* =========================================
-   MOBILE - Rimuove il bordo scuro
-   ========================================= */
-@media (max-width: 768px) {
-    body {
-        background-color: #f4f1ea; /* Stesso colore del main, niente più bordo */
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-    }
-    
-    main {
-        padding: 2rem 1rem; /* Riduci il padding su mobile */
-    }
-}
-
-/* Descrizione piccola e giustificata nei box supporto */
-.support-desc {
-    font-family: 'Dosis', sans-serif;
-    font-weight: 400;
-    font-size: 0.75rem;
-    line-height: 1.3;
-    text-align: justify;
-    hyphens: auto;
-    color: #555;
-    flex-grow: 1;
-    margin: 0.5rem 0;
-}
-
-/* Hint per i box QR code */
-.support-hint {
-    font-size: 0.7rem;
-    color: #d90429;
-    font-style: italic;
-    margin-top: 0.3rem;
-}
-
-/* Support box inner (per uniformare link e div) */
 .support-box-inner {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.65rem;
     height: 100%;
     text-decoration: none;
+    border-bottom: none;
     color: inherit;
 }
 
 .support-box-inner:hover {
     color: inherit;
+    border-bottom: none;
 }
 
-/* Modal per QR code */
+.support-logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.25rem 0;
+}
+
+.support-logo svg {
+    width: 68%;
+    max-width: 82px;
+    height: auto;
+    display: block;
+}
+
+.support-desc {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    text-align: center;
+    flex-grow: 1;
+    margin: 0;
+}
+
+.support-hint {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--red);
+}
+
+/* =========================================================
+   MODAL QR CODE
+   ========================================================= */
 .qrcode-modal {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(17, 17, 17, 0.9);
+    inset: 0;
+    background-color: rgba(18, 18, 18, 0.82);
+    backdrop-filter: blur(4px);
     z-index: 2000;
     justify-content: center;
     align-items: center;
@@ -476,378 +710,236 @@ li a:hover {
 }
 
 .modal-content {
-    background-color: #f4f1ea;
-    border: 3px solid #111;
+    background-color: var(--paper);
+    border: 2px solid var(--ink);
     padding: 2rem;
-    max-width: 400px;
+    max-width: 390px;
     width: 100%;
     position: relative;
-    box-shadow: 8px 8px 0 #d90429;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 .modal-close {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    background: #111;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: var(--ink);
     color: #fff;
     border: none;
     width: 32px;
     height: 32px;
-    font-size: 1.2rem;
+    font-size: 1rem;
     cursor: pointer;
-    border-radius: 2px;
+    transition: background-color 0.2s var(--ease);
 }
 
 .modal-close:hover {
-    background: #d90429;
+    background: var(--red);
 }
 
 .modal-content h3 {
-    font-family: 'Dosis', sans-serif;
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
+    font-size: 1.35rem;
     text-align: center;
-    border-bottom: 2px solid #d90429;
+    border-bottom: 2px solid var(--red);
     padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .modal-qr-image {
     width: 100%;
-    max-width: 300px;
+    max-width: 280px;
     display: block;
-    margin: 0 auto 1.5rem;
-    border: 2px solid #111;
+    margin: 0 auto 1.25rem;
+    border: 1px solid var(--ink);
     background: #fff;
 }
 
 .modal-instructions {
     text-align: center;
-    font-size: 0.9rem;
-    color: #555;
-    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
 }
 
 .modal-mobile-hint {
-    font-size: 0.75rem;
-    color: #888;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
     text-align: center;
-    font-style: italic;
-    border-top: 1px dashed #999;
-    padding-top: 0.8rem;
-    margin-top: 0.8rem;
+    border-top: 1px dashed var(--line);
+    padding-top: 0.75rem;
+    margin: 0;
 }
 
-/* === FIX LOGHI NEI BOX DI SUPPORTO === */
-.support-logo {
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+    border-top: 2px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: center;
+}
+
+/* =========================================================
+   BARRA DI NAVIGAZIONE FISSA
+   ========================================================= */
+.site-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100% - 1.5rem), var(--max-w));
+    background-color: rgba(18, 18, 18, 0.94);
+    backdrop-filter: blur(8px);
+    border-top: 3px solid var(--red);
+    z-index: 1000;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.site-nav ul {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 0.5rem 0 1rem;
+    gap: 0.25rem 1.75rem;
+    list-style: none;
+    padding: 0.85rem 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
-/* Il CSS vince sugli attributi width/height in millimetri dentro l'SVG */
-.support-logo svg {
-    width: 96px;
-    height: auto;
-    max-width: 100%;
+.site-nav ul::-webkit-scrollbar {
+    display: none;
 }
 
-/* Il box intero è un link: neutralizza lo stile hover generico dei link
-   (sfondo rosso e sottolineatura) che altrimenti sporca la descrizione */
-a.support-box-inner,
-a.support-box-inner:hover {
-    background-color: transparent;
-    color: inherit;
+.site-nav li {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.site-nav a {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(245, 242, 235, 0.82);
     border-bottom: none;
+    padding: 0.2rem 0;
+    position: relative;
 }
 
-/* Loghi grandi: 80% della larghezza del box */
-.support-logo svg {
-    width: 80%;
-    height: auto;
+.site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.2s var(--ease);
 }
 
-/* === SUPPORTO COMPATTO: sei tessere in una fila === */
-.support-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1rem;
+.site-nav a:hover,
+.site-nav a.active {
+    color: #ffffff;
 }
 
-.support-box {
-    padding: 0.9rem 0.7rem;
-    gap: 0.5rem;
+.site-nav a.active::after {
+    transform: scaleX(1);
 }
 
-.support-box h3 {
-    font-size: 1.05rem;
-    padding-bottom: 0.3rem;
-}
-
-.support-logo {
-    margin: 0.3rem 0 0.5rem;
-}
-
-.support-logo svg {
-    width: 60%;
-    max-width: 72px;
-    height: auto;
-}
-
-.support-desc {
-    font-size: 0.78rem;
-    line-height: 1.35;
-}
-
-.support-hint {
-    font-size: 0.72rem;
-}
-
-/* === RITOCCHI BOX SUPPORTO: titoli più piccoli, icone più grandi === */
-.support-box h3 {
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-}
-
-.support-logo svg {
-    width: 80%;
-    max-width: none;
-    height: auto;
-}
-
-/* === TORNA SU: cuneo rosso costruttivista (cit. Lissitzky, 1919) === */
+/* =========================================================
+   TORNA SU (cuneo rosso smussato, non tagliente)
+   ========================================================= */
 .back-to-top {
     position: fixed;
-    right: 1.2rem;
-    bottom: calc(var(--nav-h, 46px) + 14px);
-    width: 46px;
-    height: 40px;
+    right: 1.5rem;
+    bottom: calc(var(--nav-h) + 18px);
+    width: 42px;
+    height: 38px;
     border: none;
     padding: 0;
-    background: #d90429;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    filter: drop-shadow(3px 3px 0 #111);
+    background: var(--red);
+    border-radius: 3px;
+    clip-path: polygon(50% 6%, 96% 94%, 4% 94%);
+    filter: drop-shadow(0 6px 12px rgba(18, 18, 18, 0.25));
     cursor: pointer;
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
     pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.2s var(--ease);
     z-index: 999;
 }
+
 .back-to-top.visible {
-    opacity: 0.92;
+    opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
 }
-.back-to-top:hover,
-.back-to-top:focus-visible {
-    opacity: 1;
-    transform: translateY(-4px);
+
+.back-to-top:hover {
+    background: var(--ink);
+    transform: translateY(-3px);
 }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 @media (max-width: 768px) {
-    .back-to-top { right: 0.8rem; width: 40px; height: 35px; }
-}
-
-/* === HEADER COSTRUTTIVISTA: banda nera + freccia rossa === */
-.site-header {
-    margin-bottom: 3rem;
-}
-
-.header-band {
-    position: relative;
-    background: #111;
-    padding: 0.55em 1rem;
-}
-
-.header-band h1 {
-    position: relative;
-    z-index: 2;              /* il nome resta sopra la freccia */
-    color: #f4f1ea;
-    margin: 0;
-    display: inline-block;
-    font-size: clamp(2rem, 7vw, 4rem);
-    line-height: 1.05;
-}
-
-/* La freccia: un solo div ritagliato a punta+asta */
-.header-arrow {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 170%;            /* sborda sopra e sotto la banda, come nello schizzo */
-    width: clamp(140px, 34vw, 460px);
-    background: #d90429;
-    clip-path: polygon(0 50%, 32% 0, 32% 32%, 100% 32%, 100% 68%, 32% 68%, 32% 100%);
-    z-index: 1;
-}
-
-/* Il filetto nero sotto la banda */
-.header-rule {
-    height: 7px;
-    background: #111;
-    width: clamp(180px, 46%, 560px);
-    margin: 1rem 0 1.4rem 0.5rem;
-}
-
-/* Tagline col montante rosso, stile manifesto */
-.site-header .tagline {
-    font-family: 'Questrial', sans-serif;
-    font-style: normal;
-    font-size: clamp(1.05rem, 2.4vw, 1.45rem);
-    color: #1a1a1a;
-    border-left: 7px solid #d90429;
-    padding-left: 1.1rem;
-    margin: 0;
-    max-width: 46em;
-}
-
-/* === FRECCIA v2: angolo 45°, sforo ridotto === */
-.header-arrow {
-    height: auto;
-    aspect-ratio: 3.4;      /* altezza = larghezza / 3.4: angolo costante */
-    width: clamp(160px, 30vw, 420px);
-    clip-path: polygon(0 50%, 15% 0, 15% 32%, 100% 32%, 100% 68%, 15% 68%, 15% 100%);
-}
-
-/* === FILETTO NERO: più lungo === */
-.header-rule {
-    width: clamp(220px, 62%, 780px);
-}
-
-
-/* === FRECCIA v3: testa equilatera (60°), sorella del cuneo "top" === */
-.header-arrow {
-    height: auto;
-    aspect-ratio: 3.464;
-    width: clamp(160px, 30vw, 420px);
-    clip-path: polygon(0 50%, 25% 0, 25% 32%, 100% 32%, 100% 68%, 25% 68%, 25% 100%);
-}
-
-/* === FRECCIA v4: più cicciotta, meno sforo === */
-.header-arrow {
-    height: 135%;              /* sfora solo del 17.5% sopra/sotto (era 35%) */
-    width: clamp(140px, 26vw, 360px);  /* più piccola */
-    clip-path: polygon(0 50%, 22% 0, 22% 22%, 100% 22%, 100% 78%, 22% 78%, 22% 100%);
-    /* asta cicciotta: 22%/78% = 56% dell'altezza (era 36%) */
-}
-
-/* === Allinea le linee nere sopra/sotto la freccia al filetto (7px esatti) === */
-.header-arrow {
-    height: calc(100% + 14px);
-}
-
-/* === FRECCIA v5: ritorno alla versione "cicciotta" con linee nere visibili === */
-.header-arrow {
-    height: 135%;
-    width: clamp(140px, 26vw, 360px);
-    clip-path: polygon(0 50%, 22% 0, 22% 22%, 100% 22%, 100% 78%, 22% 78%, 22% 100%);
-}
-
-/* === FRECCIA v6: testa equilatera che sbuca, asta con 7px sopra/sotto === */
-.header-arrow {
-    height: calc(100% + 14px);
-    width: clamp(140px, 26vw, 360px);
-    clip-path: polygon(0 50%, 22% 0, 22% 22%, 100% 22%, 100% 78%, 22% 78%, 22% 100%);
-}
-
-/* === FILETTO NERO: tutta la larghezza, sotto la freccia === */
-.header-rule {
-    width: 100%;
-    margin: 1rem 0 1.4rem 0;
-    z-index: 0;
-}
-
-/* === MENU "BASE" DEL MANIFESTO === */
-.site-nav {
-    /* Centra la barra */
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    /* Larghezza = colonna di testo + piccolo margine laterale */
-    width: calc(100% - 2rem) !important;
-    max-width: 1220px !important;
-}
-
-/* Su schermi grandi: la barra si allinea perfettamente ai bordi della colonna */
-@media (min-width: 1240px) {
-    .site-nav {
-        width: calc(100% - 4rem) !important;
-        max-width: 1200px !important;
+    body {
+        padding: 0 0 calc(var(--nav-h) + 2.5rem);
+        background-color: var(--paper);
     }
-}
 
-/* === Elenchi nella bio più compatti === */
-.bio ul {
-    margin: 0.5rem 0;
-    padding-left: 1.5rem;
-}
-.bio li {
-    margin: 0.2rem 0;
-    line-height: 1.4;
-}
+    main {
+        border: none;
+        box-shadow: none;
+        padding: 2rem 1.25rem;
+    }
 
-/* === BOX PDF GUIDE STORICHE === */
-.guide-intro {
-    font-weight: 600;
-    margin: 2rem 0 1rem 0;
-    color: #1a1a1a;
-}
+    .header-band {
+        gap: 0.75rem;
+        padding: 0.55rem 0 0.55rem 0.9rem;
+    }
 
-.guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
+    .header-band h1 {
+        font-size: clamp(1.45rem, 6vw, 2.1rem);
+    }
 
-.guide-box {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    background-color: #f4f1ea;
-    border: 1px solid #111;
-    border-left: 5px solid #d90429;
-    padding: 0.8rem 1rem;
-    text-decoration: none;
-    color: #1a1a1a;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-    position: relative;
-}
+    .header-arrow {
+        --arrow-h: 30px;
+        min-width: calc(var(--head-w) + 12px);
+    }
 
-.guide-box:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 #111;
-    background-color: #fff;
-}
+    .site-nav {
+        width: 100%;
+    }
 
-.guide-icon {
-    font-size: 1.4rem;
-    margin-bottom: 0.3rem;
-}
+    .site-nav ul {
+        justify-content: flex-start;
+        gap: 1.25rem;
+        padding: 0.85rem 1rem;
+    }
 
-.guide-title {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #111;
-    margin-bottom: 0.2rem;
-}
+    .event {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
 
-.guide-desc {
-    font-size: 0.8rem;
-    color: #555;
-    line-height: 1.3;
-}
-
-/* Su mobile: una colonna */
-@media (max-width: 600px) {
-    .guide-grid {
+    .clean-list {
         grid-template-columns: 1fr;
     }
-}
 
-/* === Intro per i prompt === */
-.prompt-intro {
-    font-weight: 600;
-    margin: 2.5rem 0 1rem 0;
-    color: #1a1a1a;
+    .back-to-top {
+        right: 1rem;
+        width: 36px;
+        height: 32px;
+    }
 }
