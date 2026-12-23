@@ -12,6 +12,7 @@ python3 - <<'PYTHON_SCRIPT'
 import html
 import json
 import os
+import re
 import time
 from datetime import datetime
 from urllib.parse import quote
@@ -31,6 +32,37 @@ if os.path.exists("embeds.json"):
 
 def esc(val):
     return html.escape("" if val is None else str(val), quote=True)
+
+ALLOWED_TAG_RE = re.compile(r"&lt;(/?(?:em|i|strong|b))&gt;", re.IGNORECASE)
+ALLOWED_LINK_RE = re.compile(
+    r"&lt;a\s+href=(?:(?:&quot;|&#x27;)([^&\"']+)(?:&quot;|&#x27;)|([^\s&]+))(?:\s+[^&]*?)?&gt;(.*?)&lt;/a&gt;",
+    re.IGNORECASE | re.DOTALL,
+)
+
+def normalize_url(raw_url):
+    u = html.unescape(raw_url or "").strip()
+    if not u:
+        return "#"
+    if u.startswith(("http://", "https://", "mailto:", "/")):
+        return u
+    if u.startswith("www."):
+        return "https://" + u
+    return "#"
+
+def rich_text(val):
+    escaped = esc(val)
+    def _replace_link(match):
+        href_raw = match.group(1) or match.group(2) or ""
+        label_html = match.group(3) or ""
+        safe_href = normalize_url(href_raw)
+        if safe_href == "#":
+            return label_html
+        target = ' target="_blank" rel="noopener"' if safe_href.startswith(("http://", "https://")) else ""
+        return f'<a href="{esc(safe_href)}"{target}>{label_html}</a>'
+
+    escaped = ALLOWED_LINK_RE.sub(_replace_link, escaped)
+    escaped = ALLOWED_TAG_RE.sub(lambda m: f"<{m.group(1).lower()}>", escaped)
+    return escaped
 
 site = data.get("site") if isinstance(data.get("site"), dict) else {}
 settings = data.get("section_settings") if isinstance(data.get("section_settings"), dict) else {}
@@ -52,9 +84,9 @@ def render_section(section_key, content_html, extra_class=""):
     cfg = section_cfg(section_key)
     if not cfg.get("visible", True):
         return ""
-    title = esc(cfg.get("title") or section_key.capitalize())
+    title = rich_text(cfg.get("title") or section_key.capitalize())
     desc = str(cfg.get("description") or "").strip()
-    desc_html = f'\n            <p class="section-desc">{esc(desc)}</p>' if desc else ""
+    desc_html = f'\n            <p class="section-desc">{rich_text(desc)}</p>' if desc else ""
     cls = f"{section_key} {extra_class}".strip()
     return (
         f'        <section class="{esc(cls)}" id="{esc(section_key)}">\n'
@@ -71,9 +103,9 @@ def render_clean_list(items):
         if not isinstance(item, dict) or not item.get("visible", True):
             continue
         url = str(item.get("url") or "#").strip()
-        label = esc(item.get("label") or item.get("name") or item.get("id") or "Link")
+        label = rich_text(item.get("label") or item.get("name") or item.get("id") or "Link")
         desc = str(item.get("description") or "").strip()
-        desc_html = f'\n                    <span class="link-desc">{esc(desc)}</span>' if desc else ""
+        desc_html = f'\n                    <span class="link-desc">{rich_text(desc)}</span>' if desc else ""
         target = ' target="_blank" rel="noopener"' if url.startswith(("http://", "https://")) else ""
         rows.append(
             f'                <li>\n'
@@ -97,7 +129,7 @@ for pdf in data.get("guide_pdfs") if isinstance(data.get("guide_pdfs"), list) el
         f'                <a href="/pdf/{encoded}" target="_blank" rel="noopener" class="guide-box">\n'
         f'                    <div class="guide-icon">PDF</div>\n'
         f'                    <div class="guide-title">{esc(pdf.get("title") or filename)}</div>\n'
-        f'                    <div class="guide-desc">{esc(pdf.get("description") or "")}</div>\n'
+        f'                    <div class="guide-desc">{rich_text(pdf.get("description") or "")}</div>\n'
         f'                </a>'
     )
 
@@ -109,7 +141,7 @@ for p in data.get("ai_prompts") if isinstance(data.get("ai_prompts"), list) else
         p_text = str(p.get("prompt") or "")
     else:
         p_title, p_desc, p_text = "Prompt", "", str(p or "")
-    desc_html = f'\n                    <p class="prompt-desc">{esc(p_desc)}</p>' if p_desc else ""
+    desc_html = f'\n                    <p class="prompt-desc">{rich_text(p_desc)}</p>' if p_desc else ""
     prompt_cards.append(
         f'                <div class="prompt-item">\n'
         f'                    <div class="prompt-header">\n'
@@ -150,7 +182,7 @@ for proj in data.get("divagazioni") if isinstance(data.get("divagazioni"), list)
         f'                <a href="/progetti/{folder}/" class="guide-box">\n'
         f'                    <div class="guide-icon">▶</div>\n'
         f'                    <div class="guide-title">{esc(proj.get("title") or folder_raw)}</div>\n'
-        f'                    <div class="guide-desc">{esc(proj.get("description") or "")}</div>\n'
+        f'                    <div class="guide-desc">{rich_text(proj.get("description") or "")}</div>\n'
         f'                </a>'
     )
 divagazioni_body = (
@@ -188,8 +220,8 @@ for ev in data.get("events") if isinstance(data.get("events"), list) else []:
     except ValueError:
         is_past = ev.get("type") == "past"
     cls = "event past" if is_past else "event future"
-    ev_title = str(ev.get("title") or "")
-    ev_desc = str(ev.get("description") or "")
+    ev_title = rich_text(ev.get("title") or "")
+    ev_desc = rich_text(ev.get("description") or "")
     row = (
         f'                <div class="{cls}">\n'
         f'                    <div class="event-date">{esc(date_str)}</div>\n'
@@ -211,9 +243,9 @@ support_section = ""
 qrcode_modals = []
 s_cfg = section_cfg("support")
 if s_cfg.get("visible", True):
-    s_title = esc(s_cfg.get("title") or "Se vuoi supportarmi")
+    s_title = rich_text(s_cfg.get("title") or "Se vuoi supportarmi")
     s_desc = str(s_cfg.get("description") or "").strip()
-    s_desc_html = f'\n            <p class="section-desc">{esc(s_desc)}</p>' if s_desc else ""
+    s_desc_html = f'\n            <p class="section-desc">{rich_text(s_desc)}</p>' if s_desc else ""
     support_boxes = []
 
     for item in data.get("support") if isinstance(data.get("support"), list) else []:
@@ -222,7 +254,7 @@ if s_cfg.get("visible", True):
         item_id_raw = str(item.get("id") or "")
         item_id = esc(item_id_raw)
         label = esc(item.get("label") or item_id_raw)
-        desc = esc(item.get("description") or "")
+        desc = rich_text(item.get("description") or "")
         logo_html = f'<div class="support-logo">{item["logo_svg"]}</div>' if item.get("logo_svg") else ""
         item_type = item.get("type") or "link"
 
@@ -274,7 +306,7 @@ if s_cfg.get("visible", True):
 
 # --- Cookies ---
 cookies_paras = "\n".join(
-    f"            <p>{esc(p.strip())}</p>"
+    f"            <p>{rich_text(p.strip())}</p>"
     for p in str(data.get("cookies_text") or "").splitlines()
     if p.strip()
 )
@@ -292,8 +324,8 @@ nav_html = '        <nav class="site-nav" aria-label="Menu principale">\n       
 og_version = int(time.time())
 title_site = esc(site.get("title") or "Stefano Droghetti")
 tagline_site = esc(site.get("tagline") or "")
-bio_site = esc(site.get("bio_placeholder") or "")
-footer_site = esc(site.get("footer") or "")
+bio_site = rich_text(site.get("bio_placeholder") or "")
+footer_site = rich_text(site.get("footer") or "")
 
 sections_block = "\n".join(
     block for block in [
