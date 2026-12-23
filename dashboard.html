@@ -3,215 +3,677 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - stefanodroghetti.it</title>
+    <title>Dashboard — stefanodroghetti.it</title>
     <style>
+        :root {
+            --black: #111111;
+            --red: #d90429;
+            --red-soft: #ff6b81;
+            --cream-light: #f4f1ea;
+            --cream-dark: #e8e4dc;
+            --white: #ffffff;
+            --muted: #525252;
+            --border: #111111;
+            --topbar-h: 54px;
+            --dz-h: 44px;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 14px; background-color: #f0f4f8; color: #1e293b; line-height: 1.5; padding: 1rem; }
-        .sticky-controls { position: fixed; top: 0; left: 0; right: 0; background-color: #e2e8f0; padding: 0.6rem 1rem; display: flex; gap: 0.5rem; z-index: 1000; border-bottom: 1px solid #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .sticky-controls button { padding: 0.5rem 1rem; font-size: 13px; font-family: inherit; font-weight: 600; background-color: #334155; color: #fff; border: none; cursor: pointer; border-radius: 2px; }
-        .sticky-controls button.success { background-color: #0f766e; }
-        .sticky-controls button.secondary { background-color: #fff; color: #334155; border: 1px solid #94a3b8; }
-        .sticky-controls button:hover { opacity: 0.9; transform: translateY(-1px); }
-        header.page-header { margin-top: 3.5rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #cbd5e1; }
-        header.page-header h1 { font-size: 1.4rem; color: #0f172a; font-weight: 700; }
-        header.page-header .subtitle { font-size: 12px; color: #64748b; margin-top: 0.2rem; }
-        .main-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
-        @media (max-width: 1024px) { .main-layout { grid-template-columns: 1fr; } }
-        .section { background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1.2rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .section h2 { font-size: 12px; text-transform: uppercase; color: #0f172a; margin-bottom: 1rem; letter-spacing: 1px; font-weight: 700; border-bottom: 2px solid #3b82f6; padding-bottom: 0.4rem; }
-        .field { margin-bottom: 1rem; }
-        label { display: block; font-size: 12px; color: #475569; margin-bottom: 0.3rem; font-weight: 600; }
-        input[type="text"], input[type="number"], input[type="date"], textarea, select { width: 100%; padding: 0.5rem; background-color: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; font-family: inherit; font-size: 13px; border-radius: 3px; }
-        input:focus, textarea:focus, select:focus { outline: none; border-color: #3b82f6; background-color: #fff; }
-        textarea { resize: vertical; min-height: 70px; }
-        .array-item { background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; margin-bottom: 1rem; position: relative; border-radius: 3px; }
-        .array-item .controls-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.8rem; }
-        .array-item .move-btn, .array-item .remove-btn { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; padding: 0.3rem 0.6rem; font-size: 12px; cursor: pointer; border-radius: 2px; }
-        .array-item .remove-btn { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-        .add-btn { background: transparent; color: #3b82f6; border: 1px dashed #3b82f6; padding: 0.5rem; font-size: 12px; cursor: pointer; width: 100%; margin-top: 0.5rem; border-radius: 3px; }
-        .add-btn:hover { background: #eff6ff; }
-        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; font-size: 13px; color: #334155; cursor: pointer; }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            background-color: var(--cream-dark);
+            color: var(--black);
+            line-height: 1.5;
+            padding: 1rem;
+        }
+
+        /* Barra comandi principale */
+        .sticky-controls {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            min-height: var(--topbar-h);
+            background-color: var(--black);
+            padding: 0.55rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            border-bottom: 3px solid var(--red);
+        }
+
+        .sticky-controls button {
+            padding: 0.48rem 0.85rem;
+            font-size: 12.5px;
+            font-family: inherit;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--cream-light);
+            color: var(--black);
+            border: 2px solid var(--black);
+            box-shadow: 3px 3px 0 var(--red);
+            cursor: pointer;
+        }
+
+        .sticky-controls button.success {
+            background-color: var(--red);
+            color: var(--white);
+            border-color: var(--white);
+            box-shadow: 3px 3px 0 var(--cream-light);
+        }
+
+        .sticky-controls button:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 var(--red);
+        }
+
+        .sticky-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .dirty-badge {
+            margin-left: auto;
+            padding: 0.32rem 0.65rem;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--cream-light);
+            color: var(--black);
+            border: 2px solid var(--cream-light);
+        }
+
+        .dirty-badge.is-dirty {
+            background: var(--red-soft);
+            color: var(--black);
+        }
+
+        /* Header */
+        header.page-header {
+            margin-top: calc(var(--topbar-h) + var(--dz-h) + 2rem);
+            margin-bottom: 1.25rem;
+            background: var(--black);
+            color: var(--cream-light);
+            border: 2px solid var(--black);
+            box-shadow: 6px 6px 0 var(--red);
+            padding: 0.9rem 1.2rem;
+            border-left: 8px solid var(--red);
+        }
+
+        header.page-header h1 {
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        header.page-header .subtitle {
+            font-size: 12px;
+            color: var(--cream-dark);
+            margin-top: 0.2rem;
+        }
+
+        /* Layout editor + anteprima */
+        .main-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1100px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        .section {
+            background-color: var(--white);
+            border: 2px solid var(--black);
+            padding: 1.1rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 5px 5px 0 var(--black);
+        }
+
+        .section > h2 {
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: var(--black);
+            color: var(--cream-light);
+            padding: 0.5rem 0.75rem;
+            margin: -1.1rem -1.1rem 1rem -1.1rem;
+            border-bottom: 3px solid var(--red);
+        }
+
+        .field { margin-bottom: 0.9rem; }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--black);
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.5rem 0.6rem;
+            background-color: var(--cream-light);
+            color: var(--black);
+            border: 2px solid var(--black);
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            background-color: var(--white);
+            box-shadow: 3px 3px 0 var(--red);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 72px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .array-item {
+            background-color: var(--cream-light);
+            border: 2px solid var(--black);
+            padding: 0.9rem;
+            margin-bottom: 0.9rem;
+            box-shadow: 3px 3px 0 var(--black);
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .move-btn, .remove-btn {
+            background: var(--white);
+            color: var(--black);
+            border: 2px solid var(--black);
+            padding: 0.25rem 0.55rem;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .move-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .remove-btn {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .add-btn {
+            background: var(--cream-light);
+            color: var(--black);
+            border: 2px dashed var(--black);
+            padding: 0.55rem;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.4rem;
+        }
+
+        .add-btn:hover {
+            background: var(--black);
+            color: var(--cream-light);
+            border-style: solid;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
         .checkbox-label input { width: auto; }
-        .status { padding: 0.6rem; margin-bottom: 1rem; font-size: 13px; display: none; border-radius: 3px; }
-        .status.success { background-color: #ecfdf5; color: #065f46; border-left: 3px solid #10b981; display: block; }
-        .status.error { background-color: #fef2f2; color: #991b1b; border-left: 3px solid #ef4444; display: block; }
-        .status.info { background-color: #eff6ff; color: #1e40af; border-left: 3px solid #3b82f6; display: block; }
-        .preview-container { position: sticky; top: 3.5rem; height: calc(100vh - 4.5rem); background-color: #fff; border: 1px solid #cbd5e1; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .preview-header { background-color: #1e293b; color: #f8fafc; padding: 0.5rem 1rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1001; }
-        .preview-header h3 { font-size: 13px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
-        .preview-header button { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 0.3rem 0.6rem; font-size: 12px; cursor: pointer; border-radius: 2px; }
-        .preview-header button:hover { background: #475569; }
-        .preview-container iframe { width: 100%; height: calc(100% - 2.2rem); border: none; background: #fff; }
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(2px); }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Stato */
+        .status {
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 1rem;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            border: 2px solid var(--black);
+            box-shadow: 4px 4px 0 var(--black);
+        }
+        .status.success { display: block; background: var(--cream-light); border-left: 8px solid #15803d; }
+        .status.error   { display: block; background: var(--cream-light); border-left: 8px solid var(--red); }
+        .status.info    { display: block; background: var(--cream-light); border-left: 8px solid var(--black); }
+
+        /* Anteprima */
+        .preview-container {
+            position: sticky;
+            top: calc(var(--topbar-h) + var(--dz-h) + 0.75rem);
+            height: calc(100vh - var(--topbar-h) - var(--dz-h) - 1.5rem);
+            background-color: var(--white);
+            border: 2px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            background-color: var(--black);
+            color: var(--cream-light);
+            padding: 0.55rem 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 3px solid var(--red);
+        }
+
+        .preview-header h3 {
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .preview-header button {
+            background: var(--cream-light);
+            color: var(--black);
+            border: 2px solid var(--black);
+            padding: 0.3rem 0.65rem;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .preview-container iframe {
+            width: 100%;
+            flex: 1;
+            border: none;
+            background: var(--white);
+        }
+
+        /* Modal deploy */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.75);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
         .modal-overlay.active { display: flex; }
-        .modal { background: #fff; padding: 2rem; border: 1px solid #cbd5e1; border-radius: 6px; max-width: 600px; width: 90%; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-        .modal h3 { color: #0f172a; font-size: 16px; margin-bottom: 1rem; font-weight: 700; }
-        .modal pre { background: #f1f5f9; padding: 1rem; color: #334155; font-family: inherit; font-size: 13px; border: 1px solid #e2e8f0; border-radius: 3px; }
-        .modal button { margin-top: 1rem; margin-right: 0.5rem; padding: 0.5rem 1rem; font-size: 13px; cursor: pointer; border: none; border-radius: 3px; }
-        .modal .copy-btn { background: #0f766e; color: #fff; }
-        .modal .close-btn { background: #e2e8f0; color: #475569; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .modal {
+            background: var(--white);
+            padding: 1.5rem;
+            border: 3px solid var(--black);
+            box-shadow: 10px 10px 0 var(--red);
+            max-width: 640px;
+            width: 100%;
+        }
+
+        .modal h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            border-left: 6px solid var(--red);
+            padding-left: 0.6rem;
+        }
+
+        .modal pre {
+            background: var(--black);
+            color: var(--cream-light);
+            padding: 0.9rem;
+            font-family: inherit;
+            font-size: 12.5px;
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+
+        .modal button {
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+            padding: 0.5rem 0.95rem;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 2px solid var(--black);
+            cursor: pointer;
+        }
+
+        .modal .copy-btn { background: var(--red); color: var(--white); }
+        .modal .close-btn { background: var(--cream-light); color: var(--black); }
+
+        /* ===== Kit dz: sezioni collassabili + indice sticky sotto la topbar ===== */
+        #dz-index {
+            position: fixed;
+            top: var(--topbar-h);
+            left: 0;
+            right: 0;
+            min-height: var(--dz-h);
+            z-index: 999;
+            background: var(--black);
+            border-bottom: 2px solid var(--cream-light);
+            padding: 6px 10px;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #dz-index button {
+            flex: 0 0 auto;
+            font: 700 0.7rem/1 system-ui, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background: var(--cream-light);
+            color: var(--black);
+            border: 1px solid var(--cream-light);
+            padding: 6px 8px;
+            cursor: pointer;
+        }
+
+        #dz-index button:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+        #dz-index button.dz-tutto { background: var(--red); color: var(--white); border-color: var(--white); }
+
+        .dz-section {
+            border: 2px solid var(--black);
+            background: var(--white);
+            margin: 0 0 1rem 0;
+            box-shadow: 5px 5px 0 var(--black);
+        }
+
+        .dz-title {
+            cursor: pointer;
+            user-select: none;
+            padding: 0.65rem 0.9rem;
+            background: var(--cream-light);
+            border-bottom: 2px solid transparent;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .dz-title::before { content: '▸ '; color: var(--red); font-weight: 700; }
+        .dz-section.dz-open > .dz-title { background: var(--black); color: var(--cream-light); border-bottom-color: var(--red); }
+        .dz-section.dz-open > .dz-title::before { content: '▾ '; color: var(--red-soft); }
+        .dz-body { padding: 0.9rem; }
+        .dz-body[hidden] { display: none; }
     </style>
 </head>
-
 <body>
-    <div class="sticky-controls">
-        <button onclick="saveData()" class="success">💾 Salva</button>
-        <button onclick="runBuild()" class="secondary">🔨 Build</button>
-        <button onclick="showDeployModal()" class="secondary">🚀 Pubblica</button>
-        <button onclick="openLiveSite()" class="secondary">🌐 Live</button>
-        <button onclick="window.open('/caroselli', '_blank')" title="Apre la fabbrica di caroselli e og:image in una nuova scheda">🎠 Caroselli</button>
+    <div class="sticky-controls" role="toolbar" aria-label="Azioni dashboard">
+        <button type="button" id="btn-save" onclick="saveData()" class="success">💾 Salva</button>
+        <button type="button" id="btn-build" onclick="runBuild()">🔨 Build</button>
+        <button type="button" onclick="showDeployModal()">🚀 Pubblica</button>
+        <button type="button" onclick="openLiveSite()">🌐 Live</button>
+        <button type="button" onclick="window.open('/caroselli', '_blank')" title="Apre la fabbrica di caroselli e og:image in una nuova scheda">🎠 Caroselli</button>
+        <span id="dirty-badge" class="dirty-badge" aria-live="polite">Salvato</span>
     </div>
 
     <header class="page-header">
         <h1>🛠️ Dashboard</h1>
-        <p class="subtitle">stefanodroghetti.it</p>
+        <p class="subtitle">stefanodroghetti.it — CMS locale (niente tracking, niente localStorage)</p>
     </header>
 
-    <div id="status" class="status"></div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
 
     <div class="main-layout">
         <div id="editor">
             <div class="section">
                 <h2>Informazioni sito</h2>
-                <div class="field"><label>Titolo</label><input type="text" id="site-title" onchange="updateSimpleField('site', 'title', this.value)"></div>
-                <div class="field"><label>Tagline</label><input type="text" id="site-tagline" onchange="updateSimpleField('site', 'tagline', this.value)"></div>
-                <div class="field"><label>Bio</label><textarea id="site-bio" onchange="updateSimpleField('site', 'bio_placeholder', this.value)"></textarea></div>
-                <div class="field"><label>Data di nascita</label><input type="date" id="site-birth-date" onchange="updateSimpleField('site', 'birth_date', this.value)"></div>
-                <div class="field"><label>Footer</label><input type="text" id="site-footer" onchange="updateSimpleField('site', 'footer', this.value)"></div>
+                <div class="field"><label for="site-title">Titolo</label><input type="text" id="site-title"></div>
+                <div class="field"><label for="site-tagline">Tagline</label><input type="text" id="site-tagline"></div>
+                <div class="field"><label for="site-bio">Bio</label><textarea id="site-bio"></textarea></div>
+                <div class="field"><label for="site-birth-date">Data di nascita</label><input type="date" id="site-birth-date"></div>
+                <div class="field"><label for="site-footer">Footer</label><input type="text" id="site-footer"></div>
             </div>
 
             <div class="section">
                 <h2>Impostazioni Sezioni</h2>
-                <div class="field"><label class="checkbox-label"><input type="checkbox" id="manifesto-visible" onchange="updateSectionSetting('manifesto', 'visible', this.checked)"> Mostra sezione Prompt AI</label></div>
-                <div class="field"><label>Titolo sezione</label><input type="text" id="title-manifesto" onchange="updateSectionSetting('manifesto', 'title', this.value)"></div>
-                <div class="field"><label>Descrizione sezione (opzionale)</label><textarea id="desc-manifesto" onchange="updateSectionSetting('manifesto', 'description', this.value)"></textarea></div>
-
-                <div class="field"><label class="checkbox-label"><input type="checkbox" id="productions-visible" onchange="updateSectionSetting('productions', 'visible', this.checked)"> Mostra sezione Produzioni</label></div>
-                <div class="field"><label>Titolo Produzioni</label><input type="text" id="title-productions" onchange="updateSectionSetting('productions', 'title', this.value)"></div>
-                <div class="field"><label>Descrizione Produzioni (opzionale)</label><textarea id="desc-productions" onchange="updateSectionSetting('productions', 'description', this.value)"></textarea></div>
-
-                <div class="field"><label class="checkbox-label"><input type="checkbox" id="social-visible" onchange="updateSectionSetting('social', 'visible', this.checked)"> Mostra sezione Social</label></div>
-                <div class="field"><label>Titolo Social</label><input type="text" id="title-social" onchange="updateSectionSetting('social', 'title', this.value)"></div>
-                <div class="field"><label>Descrizione Social (opzionale)</label><textarea id="desc-social" onchange="updateSectionSetting('social', 'description', this.value)"></textarea></div>
-
-                <div class="field"><label class="checkbox-label"><input type="checkbox" id="support-visible" onchange="updateSectionSetting('support', 'visible', this.checked)"> Mostra sezione Supporto</label></div>
-                <div class="field"><label>Titolo Supporto</label><input type="text" id="title-support" onchange="updateSectionSetting('support', 'title', this.value)"></div>
-                <div class="field"><label>Descrizione Supporto (opzionale)</label><textarea id="desc-support" onchange="updateSectionSetting('support', 'description', this.value)"></textarea></div>
-
-                <div class="field"><label class="checkbox-label"><input type="checkbox" id="events-visible" onchange="updateSectionSetting('events', 'visible', this.checked)"> Mostra sezione Eventi</label></div>
-                <div class="field"><label>Titolo Eventi</label><input type="text" id="title-events" onchange="updateSectionSetting('events', 'title', this.value)"></div>
-                <div class="field"><label>Descrizione Eventi (opzionale)</label><textarea id="desc-events" onchange="updateSectionSetting('events', 'description', this.value)"></textarea></div>
-
-                <div class="field"><label class="checkbox-label"><input type="checkbox" id="recommended-visible" onchange="updateSectionSetting('recommended', 'visible', this.checked)"> Mostra sezione Link Consigliati</label></div>
-                <div class="field"><label>Titolo Link Consigliati</label><input type="text" id="title-recommended" onchange="updateSectionSetting('recommended', 'title', this.value)"></div>
-                <div class="field"><label>Descrizione Link Consigliati (opzionale)</label><textarea id="desc-recommended" onchange="updateSectionSetting('recommended', 'description', this.value)"></textarea></div>
-                
-                <div class="field"><label class="checkbox-label"><input type="checkbox" id="divagazioni-visible" onchange="updateSectionSetting('divagazioni', 'visible', this.checked)"> Mostra sezione Divagazioni</label></div>
-				<div class="field"><label>Titolo Divagazioni</label><input type="text" id="title-divagazioni" onchange="updateSectionSetting('divagazioni', 'title', this.value)"></div>
-				<div class="field"><label>Descrizione Divagazioni (opzionale)</label><textarea id="desc-divagazioni" onchange="updateSectionSetting('divagazioni', 'description', this.value)"></textarea></div>
+                <div id="section-settings-container"></div>
             </div>
 
             <div class="section">
                 <h2>Prompt AI</h2>
                 <div id="prompts-list"></div>
-                <button class="add-btn" onclick="addPrompt()">+ Aggiungi prompt</button>
+                <button type="button" class="add-btn" onclick="addPrompt()">+ Aggiungi prompt</button>
             </div>
 
             <div class="section">
                 <h2>Produzioni</h2>
                 <div id="productions-list"></div>
-                <button class="add-btn" onclick="addItem('productions', {id: 'new', label: 'Nuovo link', url: 'https://', visible: true})">+ Aggiungi produzione</button>
+                <button type="button" class="add-btn" onclick="addProduction()">+ Aggiungi produzione</button>
             </div>
 
-			<div class="section">
-				<h2>Divagazioni (progetti interattivi)</h2>
-				<div id="divagazioni-list"></div>
-				<button class="add-btn" onclick="addDivagazione()">+ Aggiungi divagazione</button>
-			</div>
+            <div class="section">
+                <h2>Divagazioni (progetti interattivi)</h2>
+                <div id="divagazioni-list"></div>
+                <button type="button" class="add-btn" onclick="addDivagazione()">+ Aggiungi divagazione</button>
+            </div>
 
             <div class="section">
                 <h2>Social</h2>
                 <div id="social-list"></div>
-                <button class="add-btn" onclick="addItem('social', {id: 'new', label: 'Nuovo social', url: 'https://', visible: true})">+ Aggiungi social</button>
+                <button type="button" class="add-btn" onclick="addSocial()">+ Aggiungi social</button>
             </div>
 
             <div class="section">
                 <h2>Supporto</h2>
                 <div id="support-list"></div>
-                <button class="add-btn" onclick="addSupport()">+ Aggiungi supporto</button>
+                <button type="button" class="add-btn" onclick="addSupport()">+ Aggiungi supporto</button>
             </div>
 
             <div class="section">
                 <h2>Eventi</h2>
                 <div id="events-list"></div>
-                <button class="add-btn" onclick="addEvent()">+ Aggiungi evento</button>
+                <button type="button" class="add-btn" onclick="addEvent()">+ Aggiungi evento</button>
             </div>
 
             <div class="section">
                 <h2>Link consigliati</h2>
                 <div id="recommended-list"></div>
-                <button class="add-btn" onclick="addRecommended()">+ Aggiungi link</button>
+                <button type="button" class="add-btn" onclick="addRecommended()">+ Aggiungi link</button>
             </div>
-        
-			<div class="section">
-				<h2>E I COOKIES? (Privacy)</h2>
-				<div class="field">
-					<label class="checkbox-label">
-						<input type="checkbox" id="cookies-visible" onchange="updateSectionSetting('cookies', 'visible', this.checked)">
-						Mostra sezione Cookies
-					</label>
-				</div>
-				<div class="field"><label>Titolo sezione</label><input type="text" id="title-cookies" onchange="updateSectionSetting('cookies', 'title', this.value)"></div>
-				<div class="field">
-					<label>Testo della sezione</label>
-					<textarea id="cookies-text" rows="12" onchange="updateSimpleField('cookies_text', '', this.value)"></textarea>
-				</div>
-			</div>
-		</div>
 
-		
+            <div class="section">
+                <h2>E I COOKIES? (Privacy)</h2>
+                <div class="field">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="cookies-visible">
+                        Mostra sezione Cookies
+                    </label>
+                </div>
+                <div class="field"><label for="title-cookies">Titolo sezione</label><input type="text" id="title-cookies"></div>
+                <div class="field"><label for="desc-cookies">Descrizione sezione (opzionale)</label><textarea id="desc-cookies"></textarea></div>
+                <div class="field">
+                    <label for="cookies-text">Testo della sezione</label>
+                    <textarea id="cookies-text" rows="10"></textarea>
+                </div>
+            </div>
+        </div>
+
         <div class="preview-container">
             <div class="preview-header">
                 <h3>👁️ Anteprima sito</h3>
-                <div style="display: flex; gap: 0.5rem;">
-                    <button onclick="refreshPreview()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">🔄 Aggiorna</button>
-                    <button onclick="openPreviewNewTab()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"> Nuova scheda</button>
+                <div style="display: flex; gap: 0.45rem;">
+                    <button type="button" onclick="refreshPreview()">🔄 Aggiorna</button>
+                    <button type="button" onclick="openPreviewNewTab()">Nuova scheda</button>
                 </div>
             </div>
-            <iframe id="preview-frame" src="/preview"></iframe>
+            <iframe id="preview-frame" src="/preview" title="Anteprima del sito"></iframe>
         </div>
     </div>
 
-    <div id="deploy-modal" class="modal-overlay">
+    <div id="deploy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deploy-title">
         <div class="modal">
-            <h3>🚀 Pubblica il sito</h3>
-            <p>Copia e incolla questi comandi nel terminale:</p>
-            <pre id="deploy-commands">cd ~/Script/stefanodroghetti-site
-git add .
-git commit -m "Update from dashboard - $(date +%Y-%m-%d)"
-git push</pre>
-            <button class="copy-btn" onclick="copyDeployCommands()">📋 Copia comandi</button>
-            <button class="close-btn" onclick="closeDeployModal()">Chiudi</button>
+            <h3 id="deploy-title">🚀 Pubblica il sito</h3>
+            <p>Copia e incolla questi comandi nel terminale (sempre <code>commit -m</code>):</p>
+            <pre id="deploy-commands">cd ~/Script/stefanodroghetti-site && git add -A && git commit -m "Update from dashboard" && git push</pre>
+            <button type="button" class="copy-btn" onclick="copyDeployCommands()">📋 Copia comandi</button>
+            <button type="button" class="close-btn" onclick="closeDeployModal()">Chiudi</button>
         </div>
     </div>
 
     <script>
+        const SECTION_META = [
+            ['manifesto', 'Mostra sezione Prompt AI / Manifesto'],
+            ['productions', 'Mostra sezione Produzioni'],
+            ['divagazioni', 'Mostra sezione Divagazioni'],
+            ['social', 'Mostra sezione Social'],
+            ['support', 'Mostra sezione Supporto'],
+            ['events', 'Mostra sezione Eventi'],
+            ['recommended', 'Mostra sezione Link Consigliati']
+        ];
+
         let jsonData = null;
+        let isDirty = false;
+        let statusTimer = null;
+
+        function setDirty(flag) {
+            isDirty = Boolean(flag);
+            const badge = document.getElementById('dirty-badge');
+            if (!badge) return;
+            badge.textContent = isDirty ? 'Modifiche non salvate' : 'Salvato';
+            badge.classList.toggle('is-dirty', isDirty);
+        }
 
         function showStatus(message, type = 'info') {
             const status = document.getElementById('status');
             status.textContent = message;
             status.className = `status ${type}`;
-            setTimeout(() => { status.className = 'status'; }, 3000);
+            clearTimeout(statusTimer);
+            statusTimer = setTimeout(() => { status.className = 'status'; }, 3500);
+        }
+
+        function escapeAttr(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function ensureSchema(raw) {
+            const d = raw && typeof raw === 'object' ? raw : {};
+            d.site = d.site && typeof d.site === 'object' ? d.site : {};
+            d.section_settings = d.section_settings && typeof d.section_settings === 'object' ? d.section_settings : {};
+            d.ai_prompts = Array.isArray(d.ai_prompts) ? d.ai_prompts : [];
+            d.productions = Array.isArray(d.productions) ? d.productions : [];
+            d.divagazioni = Array.isArray(d.divagazioni) ? d.divagazioni : [];
+            d.social = Array.isArray(d.social) ? d.social : [];
+            d.support = Array.isArray(d.support) ? d.support : [];
+            d.events = Array.isArray(d.events) ? d.events : [];
+            d.recommended_links = Array.isArray(d.recommended_links) ? d.recommended_links : [];
+            d.cookies_text = typeof d.cookies_text === 'string' ? d.cookies_text : '';
+            return d;
+        }
+
+        function bindSimpleInputs() {
+            const pairs = [
+                ['site-title', v => { jsonData.site.title = v; }],
+                ['site-tagline', v => { jsonData.site.tagline = v; }],
+                ['site-bio', v => { jsonData.site.bio_placeholder = v; }],
+                ['site-birth-date', v => { jsonData.site.birth_date = v; }],
+                ['site-footer', v => { jsonData.site.footer = v; }],
+                ['cookies-visible', v => { ensureSection('cookies').visible = v; }, 'checked'],
+                ['title-cookies', v => { ensureSection('cookies').title = v; }],
+                ['desc-cookies', v => { ensureSection('cookies').description = v; }],
+                ['cookies-text', v => { jsonData.cookies_text = v; }]
+            ];
+            pairs.forEach(([id, setter, prop = 'value']) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', () => { setter(el[prop]); setDirty(true); });
+                el.addEventListener('change', () => { setter(el[prop]); setDirty(true); });
+            });
+        }
+
+        function ensureSection(key) {
+            if (!jsonData.section_settings[key]) {
+                jsonData.section_settings[key] = { visible: true, title: '', description: '' };
+            }
+            return jsonData.section_settings[key];
         }
 
         async function loadData() {
             try {
                 const response = await fetch('/api/data');
-                jsonData = await response.json();
-                setTimeout(() => { populateForm(); showStatus('✅ Dati caricati!', 'success'); }, 100);
-            } catch (err) { showStatus(' Errore caricamento', 'error'); }
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                jsonData = ensureSchema(await response.json());
+                renderSectionSettings();
+                populateForm();
+                setDirty(false);
+                showStatus('✅ Dati caricati.', 'success');
+            } catch (err) {
+                showStatus('❌ Errore caricamento dati: ' + err.message, 'error');
+            }
+        }
+
+        function renderSectionSettings() {
+            const container = document.getElementById('section-settings-container');
+            container.innerHTML = '';
+            SECTION_META.forEach(([key, labelText]) => {
+                const box = document.createElement('div');
+                box.className = 'array-item';
+                box.innerHTML = `
+                    <div class="field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="${key}-visible"> ${escapeAttr(labelText)}
+                        </label>
+                    </div>
+                    <div class="field"><label for="title-${key}">Titolo sezione</label><input type="text" id="title-${key}"></div>
+                    <div class="field"><label for="desc-${key}">Descrizione sezione (opzionale)</label><textarea id="desc-${key}"></textarea></div>
+                `;
+                container.appendChild(box);
+
+                const cfg = ensureSection(key);
+                const vis = box.querySelector(`#${key}-visible`);
+                const title = box.querySelector(`#title-${key}`);
+                const desc = box.querySelector(`#desc-${key}`);
+                vis.checked = cfg.visible !== false;
+                title.value = cfg.title || '';
+                desc.value = cfg.description || '';
+
+                vis.addEventListener('change', () => { cfg.visible = vis.checked; setDirty(true); });
+                title.addEventListener('input', () => { cfg.title = title.value; setDirty(true); });
+                desc.addEventListener('input', () => { cfg.description = desc.value; setDirty(true); });
+            });
         }
 
         function populateForm() {
@@ -220,43 +682,20 @@ git push</pre>
             document.getElementById('site-bio').value = jsonData.site.bio_placeholder || '';
             document.getElementById('site-birth-date').value = jsonData.site.birth_date || '';
             document.getElementById('site-footer').value = jsonData.site.footer || '';
-            document.getElementById('cookies-visible').checked = jsonData.section_settings?.cookies?.visible !== false;
-			document.getElementById('title-cookies').value = jsonData.section_settings?.cookies?.title || '';
-			document.getElementById('cookies-text').value = jsonData.cookies_text || '';
 
-
-            
-            const sections = ['manifesto', 'productions', 'divagazioni', 'social', 'support', 'events', 'recommended'];
-            sections.forEach(section => {
-                const s = jsonData.section_settings?.[section] || {};
-                const visibleEl = document.getElementById(`${section}-visible`);
-                const titleEl = document.getElementById(`title-${section}`);
-                const descEl = document.getElementById(`desc-${section}`);
-                if (visibleEl) visibleEl.checked = s.visible !== false;
-                if (titleEl) titleEl.value = s.title || '';
-                if (descEl) descEl.value = s.description || '';
-            });
+            const cCfg = ensureSection('cookies');
+            document.getElementById('cookies-visible').checked = cCfg.visible !== false;
+            document.getElementById('title-cookies').value = cCfg.title || '';
+            document.getElementById('desc-cookies').value = cCfg.description || '';
+            document.getElementById('cookies-text').value = jsonData.cookies_text || '';
 
             renderPrompts();
-            renderListWithControls('productions-list', jsonData.productions, 'productions');
-            renderListWithControls('social-list', jsonData.social, 'social');
+            renderLinkList('productions-list', jsonData.productions, 'productions', 'label');
+            renderLinkList('social-list', jsonData.social, 'social', 'label');
             renderSupportList();
             renderEvents();
-            renderRecommended();
+            renderLinkList('recommended-list', jsonData.recommended_links, 'recommended_links', 'name');
             renderDivagazioni();
-        }
-
-		function updateSimpleField(section, field, value) {
-			if (section === 'cookies_text') {
-				jsonData['cookies_text'] = value;
-			} else if (!jsonData[section]) jsonData[section] = {};
-			else jsonData[section][field] = value;
-		}
-
-        function updateSectionSetting(section, field, value) {
-            if (!jsonData.section_settings) jsonData.section_settings = {};
-            if (!jsonData.section_settings[section]) jsonData.section_settings[section] = {};
-            jsonData.section_settings[section][field] = value;
         }
 
         // --- Prompt AI ---
@@ -264,128 +703,214 @@ git push</pre>
             const container = document.getElementById('prompts-list');
             container.innerHTML = '';
             jsonData.ai_prompts.forEach((item, index) => {
+                const isObj = item && typeof item === 'object';
+                const title = isObj ? (item.title || '') : '';
+                const desc = isObj ? (item.description || '') : '';
+                const prompt = isObj ? (item.prompt || '') : String(item || '');
+
                 const div = document.createElement('div');
                 div.className = 'array-item';
-                const title = typeof item === 'object' ? (item.title || '') : '';
-                const desc = typeof item === 'object' ? (item.description || '') : '';
-                const prompt = typeof item === 'object' ? (item.prompt || '') : item;
                 div.innerHTML = `
-                    <button class="remove-btn" onclick="removePrompt(${index})">✕</button>
-                    <div class="field"><label>Titolo</label><input type="text" value="${title}" onchange="updatePromptField(${index}, 'title', this.value)"></div>
-                    <div class="field"><label>Descrizione</label><input type="text" value="${desc}" onchange="updatePromptField(${index}, 'description', this.value)"></div>
-                    <div class="field"><label>Prompt</label><textarea onchange="updatePromptField(${index}, 'prompt', this.value)">${prompt}</textarea></div>
+                    <div class="controls-row">
+                        <strong style="font-size:12px;">Prompt #${index + 1}</strong>
+                        <div style="flex:1"></div>
+                        <button type="button" class="remove-btn">✕ Rimuovi</button>
+                    </div>
+                    <div class="field"><label>Titolo</label><input type="text" class="p-title"></div>
+                    <div class="field"><label>Descrizione</label><input type="text" class="p-desc"></div>
+                    <div class="field"><label>Prompt</label><textarea class="p-text"></textarea></div>
                 `;
+                div.querySelector('.p-title').value = title;
+                div.querySelector('.p-desc').value = desc;
+                div.querySelector('.p-text').value = prompt;
+
+                const sync = () => {
+                    jsonData.ai_prompts[index] = {
+                        title: div.querySelector('.p-title').value,
+                        description: div.querySelector('.p-desc').value,
+                        prompt: div.querySelector('.p-text').value
+                    };
+                    setDirty(true);
+                };
+                div.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', sync));
+                div.querySelector('.remove-btn').addEventListener('click', () => {
+                    jsonData.ai_prompts.splice(index, 1);
+                    setDirty(true);
+                    renderPrompts();
+                });
                 container.appendChild(div);
             });
         }
 
-        function updatePromptField(index, field, value) {
-            if (typeof jsonData.ai_prompts[index] === 'string') {
-                jsonData.ai_prompts[index] = { title: '', description: '', prompt: jsonData.ai_prompts[index] };
-            }
-            jsonData.ai_prompts[index][field] = value;
-        }
-
         function addPrompt() {
-            jsonData.ai_prompts.push({ title: 'Nuovo prompt', description: '', prompt: 'Scrivi qui il prompt...' });
+            jsonData.ai_prompts.push({ title: 'Nuovo prompt', description: '', prompt: '' });
+            setDirty(true);
             renderPrompts();
         }
 
-        function removePrompt(index) {
-            jsonData.ai_prompts.splice(index, 1);
-            renderPrompts();
+        // --- Liste link (Produzioni, Social, Link consigliati) ---
+        function renderLinkList(containerId, array, sectionKey, labelKey) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            array.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'array-item';
+                div.innerHTML = `
+                    <div class="controls-row">
+                        <label class="checkbox-label"><input type="checkbox" class="f-vis"> Visibile</label>
+                        <div style="flex:1"></div>
+                        <button type="button" class="move-btn up" ${index === 0 ? 'disabled' : ''}>⬆️</button>
+                        <button type="button" class="move-btn down" ${index === array.length - 1 ? 'disabled' : ''}>⬇️</button>
+                        <button type="button" class="remove-btn">✕</button>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field"><label>ID</label><input type="text" class="f-id"></div>
+                        <div class="field"><label>${labelKey === 'name' ? 'Nome' : 'Etichetta'}</label><input type="text" class="f-label"></div>
+                    </div>
+                    <div class="field"><label>URL</label><input type="text" class="f-url"></div>
+                    <div class="field"><label>Descrizione</label><textarea class="f-desc"></textarea></div>
+                `;
+                const vis = div.querySelector('.f-vis');
+                const idIn = div.querySelector('.f-id');
+                const lblIn = div.querySelector('.f-label');
+                const urlIn = div.querySelector('.f-url');
+                const descIn = div.querySelector('.f-desc');
+
+                vis.checked = item.visible !== false;
+                idIn.value = item.id || '';
+                lblIn.value = item[labelKey] || item.label || item.name || '';
+                urlIn.value = item.url || '';
+                descIn.value = item.description || '';
+
+                vis.addEventListener('change', () => { item.visible = vis.checked; setDirty(true); });
+                idIn.addEventListener('input', () => { item.id = idIn.value; setDirty(true); });
+                lblIn.addEventListener('input', () => { item[labelKey] = lblIn.value; setDirty(true); });
+                urlIn.addEventListener('input', () => { item.url = urlIn.value; setDirty(true); });
+                descIn.addEventListener('input', () => { item.description = descIn.value; setDirty(true); });
+
+                div.querySelector('.up')?.addEventListener('click', () => moveArray(sectionKey, index, -1));
+                div.querySelector('.down')?.addEventListener('click', () => moveArray(sectionKey, index, 1));
+                div.querySelector('.remove-btn').addEventListener('click', () => {
+                    jsonData[sectionKey].splice(index, 1);
+                    setDirty(true);
+                    populateForm();
+                });
+                container.appendChild(div);
+            });
         }
 
-        // --- Liste con controlli (Produzioni, Social) ---
-		function renderListWithControls(containerId, array, sectionKey) {
-			const container = document.getElementById(containerId);
-			container.innerHTML = '';
-			array.forEach((item, index) => {
-				const div = document.createElement('div');
-				div.className = 'array-item';
-				div.innerHTML = `
-					<div class="controls-row">
-						<label class="checkbox-label"><input type="checkbox" ${item.visible ? 'checked' : ''} onchange="updateItem('${sectionKey}', ${index}, 'visible', this.checked)"> Visibile</label>
-						<div style="flex-grow:1"></div>
-						<button class="move-btn" onclick="moveItem('${sectionKey}', ${index}, -1)" ${index === 0 ? 'disabled' : ''}>⬆️</button>
-						<button class="move-btn" onclick="moveItem('${sectionKey}', ${index}, 1)" ${index === array.length - 1 ? 'disabled' : ''}>⬇️</button>
-						<button class="remove-btn" onclick="removeItem('${sectionKey}', ${index})">✕</button>
-					</div>
-					<div class="grid-2">
-						<div class="field"><label>ID</label><input type="text" value="${item.id}" onchange="updateItem('${sectionKey}', ${index}, 'id', this.value)"></div>
-						<div class="field"><label>Etichetta</label><input type="text" value="${item.label}" onchange="updateItem('${sectionKey}', ${index}, 'label', this.value)"></div>
-					</div>
-					<div class="field"><label>URL</label><input type="text" value="${item.url || ''}" onchange="updateItem('${sectionKey}', ${index}, 'url', this.value)"></div>
-					<div class="field"><label>Descrizione</label><textarea onchange="updateItem('${sectionKey}', ${index}, 'description', this.value)">${item.description || ''}</textarea></div>
-				`;
-				container.appendChild(div);
-			});
-		}
-
-        function updateItem(sectionKey, index, field, value) { jsonData[sectionKey][index][field] = value; }
-        function moveItem(sectionKey, index, direction) {
-            const newIndex = index + direction;
-            if (newIndex < 0 || newIndex >= jsonData[sectionKey].length) return;
-            const array = jsonData[sectionKey];
-            const temp = array[index]; array[index] = array[newIndex]; array[newIndex] = temp;
-            if (sectionKey === 'productions') renderListWithControls('productions-list', jsonData.productions, 'productions');
-            else if (sectionKey === 'social') renderListWithControls('social-list', jsonData.social, 'social');
-            else if (sectionKey === 'support') renderSupportList();
-            else if (sectionKey === 'recommended_links') renderRecommended();
-        }
-        function removeItem(sectionKey, index) {
-            jsonData[sectionKey].splice(index, 1);
-            if (sectionKey === 'productions') renderListWithControls('productions-list', jsonData.productions, 'productions');
-            else if (sectionKey === 'social') renderListWithControls('social-list', jsonData.social, 'social');
-			else if (sectionKey === 'support') renderSupportList();
-			else if (sectionKey === 'recommended_links') renderRecommended();
-        }
-        function addItem(sectionKey, template) {
-            jsonData[sectionKey].push(template);
-            if (sectionKey === 'productions') renderListWithControls('productions-list', jsonData.productions, 'productions');
-            else if (sectionKey === 'social') renderListWithControls('social-list', jsonData.social, 'social');
+        function moveArray(key, index, delta) {
+            const target = index + delta;
+            const arr = jsonData[key];
+            if (target < 0 || target >= arr.length) return;
+            [arr[index], arr[target]] = [arr[target], arr[index]];
+            setDirty(true);
+            populateForm();
         }
 
-        // --- Supporto (con tipo link/iframe) ---
+        function addProduction() {
+            jsonData.productions.push({ id: 'nuovo', label: 'Nuovo link', url: 'https://', description: '', visible: true });
+            setDirty(true);
+            populateForm();
+        }
+
+        function addSocial() {
+            jsonData.social.push({ id: 'nuovo', label: 'Nuovo social', url: 'https://', description: '', visible: true });
+            setDirty(true);
+            populateForm();
+        }
+
+        function addRecommended() {
+            jsonData.recommended_links.push({ name: 'Nuovo link', url: 'https://', description: '', visible: true });
+            setDirty(true);
+            populateForm();
+        }
+
+        // --- Supporto (link / qrcode / iframe) ---
         function renderSupportList() {
             const container = document.getElementById('support-list');
             container.innerHTML = '';
             jsonData.support.forEach((item, index) => {
+                const type = item.type || 'link';
                 const div = document.createElement('div');
                 div.className = 'array-item';
-                let fieldsHtml = `
+                div.innerHTML = `
                     <div class="controls-row">
-                        <label class="checkbox-label"><input type="checkbox" ${item.visible ? 'checked' : ''} onchange="updateItem('support', ${index}, 'visible', this.checked)"> Visibile</label>
-                        <div style="flex-grow:1"></div>
-                        <button class="move-btn" onclick="moveItem('support', ${index}, -1)" ${index === 0 ? 'disabled' : ''}>⬆️</button>
-                        <button class="move-btn" onclick="moveItem('support', ${index}, 1)" ${index === jsonData.support.length - 1 ? 'disabled' : ''}>⬇️</button>
-                        <button class="remove-btn" onclick="removeItem('support', ${index})">✕</button>
+                        <label class="checkbox-label"><input type="checkbox" class="s-vis"> Visibile</label>
+                        <div style="flex:1"></div>
+                        <button type="button" class="move-btn up" ${index === 0 ? 'disabled' : ''}>⬆️</button>
+                        <button type="button" class="move-btn down" ${index === jsonData.support.length - 1 ? 'disabled' : ''}>⬇️</button>
+                        <button type="button" class="remove-btn">✕</button>
                     </div>
                     <div class="grid-2">
-                        <div class="field"><label>ID</label><input type="text" value="${item.id}" onchange="updateItem('support', ${index}, 'id', this.value)"></div>
-                        <div class="field"><label>Etichetta</label><input type="text" value="${item.label}" onchange="updateItem('support', ${index}, 'label', this.value)"></div>
+                        <div class="field"><label>ID</label><input type="text" class="s-id"></div>
+                        <div class="field"><label>Etichetta</label><input type="text" class="s-label"></div>
                     </div>
-                    <div class="field"><label>Tipo</label>
-                        <select onchange="updateItem('support', ${index}, 'type', this.value); renderSupportList()">
-                            <option value="link" ${item.type === 'link' ? 'selected' : ''}>Link esterno</option>
-                            <option value="iframe" ${item.type === 'iframe' ? 'selected' : ''}>Iframe/Embed</option>
+                    <div class="field">
+                        <label>Tipo</label>
+                        <select class="s-type">
+                            <option value="link">Link esterno</option>
+                            <option value="qrcode">QR code</option>
+                            <option value="iframe">Iframe / Embed (embeds.json)</option>
                         </select>
                     </div>
-                    <div class="field"><label>Descrizione</label><textarea onchange="updateItem('support', ${index}, 'description', this.value)">${item.description || ''}</textarea></div>
+                    <div class="field"><label>Descrizione</label><textarea class="s-desc"></textarea></div>
+                    <div class="s-extra"></div>
                 `;
-                if (item.type === 'link') {
-                    fieldsHtml += `<div class="field"><label>URL</label><input type="text" value="${item.url || ''}" onchange="updateItem('support', ${index}, 'url', this.value)"></div>
-                    <div class="field"><label>Logo SVG (opzionale)</label><textarea onchange="updateItem('support', ${index}, 'logo_svg', this.value)">${item.logo_svg || ''}</textarea></div>`;
+
+                const vis = div.querySelector('.s-vis');
+                const idIn = div.querySelector('.s-id');
+                const lblIn = div.querySelector('.s-label');
+                const typeSel = div.querySelector('.s-type');
+                const descIn = div.querySelector('.s-desc');
+                const extra = div.querySelector('.s-extra');
+
+                vis.checked = item.visible !== false;
+                idIn.value = item.id || '';
+                lblIn.value = item.label || '';
+                typeSel.value = type;
+                descIn.value = item.description || '';
+
+                if (type === 'qrcode') {
+                    extra.innerHTML = `<div class="field"><label>Immagine QR</label><input type="text" class="s-qr"></div>`;
+                    const qrIn = extra.querySelector('.s-qr');
+                    qrIn.value = item.qrcode_image || '';
+                    qrIn.addEventListener('input', () => { item.qrcode_image = qrIn.value; setDirty(true); });
+                } else if (type === 'iframe') {
+                    extra.innerHTML = `<p class="hint">Gestito in <code>embeds.json</code> con la chiave ID: la dashboard non sovrascrive l'embed.</p>`;
                 } else {
-                    fieldsHtml += `<div class="field"><label>Codice embed (gestito in embeds.json)</label><textarea disabled style="opacity:0.6">Questo codice si modifica solo in embeds.json con nano. La dashboard non lo tocca mai.</textarea></div>`;
+                    extra.innerHTML = `
+                        <div class="field"><label>URL</label><input type="text" class="s-url"></div>
+                        <div class="field"><label>Logo SVG (opzionale)</label><textarea class="s-svg"></textarea></div>
+                    `;
+                    const urlIn = extra.querySelector('.s-url');
+                    const svgIn = extra.querySelector('.s-svg');
+                    urlIn.value = item.url || '';
+                    svgIn.value = item.logo_svg || '';
+                    urlIn.addEventListener('input', () => { item.url = urlIn.value; setDirty(true); });
+                    svgIn.addEventListener('input', () => { item.logo_svg = svgIn.value; setDirty(true); });
                 }
-                div.innerHTML = fieldsHtml;
+
+                vis.addEventListener('change', () => { item.visible = vis.checked; setDirty(true); });
+                idIn.addEventListener('input', () => { item.id = idIn.value; setDirty(true); });
+                lblIn.addEventListener('input', () => { item.label = lblIn.value; setDirty(true); });
+                descIn.addEventListener('input', () => { item.description = descIn.value; setDirty(true); });
+                typeSel.addEventListener('change', () => { item.type = typeSel.value; setDirty(true); renderSupportList(); });
+
+                div.querySelector('.up')?.addEventListener('click', () => moveArray('support', index, -1));
+                div.querySelector('.down')?.addEventListener('click', () => moveArray('support', index, 1));
+                div.querySelector('.remove-btn').addEventListener('click', () => {
+                    jsonData.support.splice(index, 1);
+                    setDirty(true);
+                    renderSupportList();
+                });
                 container.appendChild(div);
             });
         }
 
         function addSupport() {
-            jsonData.support.push({id: 'new', label: 'Nuovo metodo', type: 'link', url: 'https://', description: '', logo_svg: '', visible: true});
+            jsonData.support.push({ id: 'nuovo', label: 'Nuovo metodo', type: 'link', url: 'https://', description: '', logo_svg: '', visible: true });
+            setDirty(true);
             renderSupportList();
         }
 
@@ -397,226 +922,256 @@ git push</pre>
                 const div = document.createElement('div');
                 div.className = 'array-item';
                 div.innerHTML = `
-                    <button class="remove-btn" onclick="jsonData.events.splice(${index},1); renderEvents()">✕</button>
-                    <div class="grid-2">
-                        <div class="field"><label>Data</label><input type="date" value="${event.date}" onchange="jsonData.events[${index}].date=this.value"></div>
-                        <div class="field"><label>Tipo</label><input type="text" value="${event.type}" onchange="jsonData.events[${index}].type=this.value"></div>
+                    <div class="controls-row">
+                        <strong style="font-size:12px;">Evento #${index + 1}</strong>
+                        <div style="flex:1"></div>
+                        <button type="button" class="remove-btn">✕</button>
                     </div>
-                    <div class="field"><label>Titolo</label><input type="text" value="${event.title}" onchange="jsonData.events[${index}].title=this.value"></div>
-                    <div class="field"><label>Descrizione</label><textarea onchange="jsonData.events[${index}].description=this.value">${event.description}</textarea></div>
+                    <div class="grid-2">
+                        <div class="field"><label>Data</label><input type="date" class="e-date"></div>
+                        <div class="field"><label>Tipo</label><input type="text" class="e-type"></div>
+                    </div>
+                    <div class="field"><label>Titolo</label><input type="text" class="e-title"></div>
+                    <div class="field"><label>Descrizione (HTML ammesso)</label><textarea class="e-desc"></textarea></div>
                 `;
+                const dIn = div.querySelector('.e-date');
+                const tIn = div.querySelector('.e-type');
+                const tiIn = div.querySelector('.e-title');
+                const deIn = div.querySelector('.e-desc');
+
+                dIn.value = event.date || '';
+                tIn.value = event.type || 'future';
+                tiIn.value = event.title || '';
+                deIn.value = event.description || '';
+
+                dIn.addEventListener('input', () => { event.date = dIn.value; setDirty(true); });
+                tIn.addEventListener('input', () => { event.type = tIn.value; setDirty(true); });
+                tiIn.addEventListener('input', () => { event.title = tiIn.value; setDirty(true); });
+                deIn.addEventListener('input', () => { event.description = deIn.value; setDirty(true); });
+
+                div.querySelector('.remove-btn').addEventListener('click', () => {
+                    jsonData.events.splice(index, 1);
+                    setDirty(true);
+                    renderEvents();
+                });
                 container.appendChild(div);
             });
         }
-        function addEvent() { jsonData.events.push({date: new Date().toISOString().split('T')[0], title: 'Nuovo evento', description: '...', type: 'future'}); renderEvents(); }
 
-        // --- Link consigliati ---
-		function renderRecommended() {
-			const container = document.getElementById('recommended-list');
-			container.innerHTML = '';
-			jsonData.recommended_links.forEach((link, index) => {
-				const div = document.createElement('div');
-				div.className = 'array-item';
-				div.innerHTML = `
-					<div class="controls-row">
-						<label class="checkbox-label"><input type="checkbox" ${link.visible !== false ? 'checked' : ''} onchange="updateItem('recommended_links', ${index}, 'visible', this.checked)"> Visibile</label>
-						<div style="flex-grow:1"></div>
-						<button class="move-btn" onclick="moveItem('recommended_links', ${index}, -1)" ${index === 0 ? 'disabled' : ''}>⬆️</button>
-						<button class="move-btn" onclick="moveItem('recommended_links', ${index}, 1)" ${index === jsonData.recommended_links.length - 1 ? 'disabled' : ''}>⬇️</button>
-						<button class="remove-btn" onclick="removeItem('recommended_links', ${index})">✕</button>
-					</div>
-					<div class="field"><label>Nome</label><input type="text" value="${link.name}" onchange="updateItem('recommended_links', ${index}, 'name', this.value)"></div>
-					<div class="field"><label>URL</label><input type="text" value="${link.url}" onchange="updateItem('recommended_links', ${index}, 'url', this.value)"></div>
-					<div class="field"><label>Descrizione</label><textarea onchange="updateItem('recommended_links', ${index}, 'description', this.value)">${link.description}</textarea></div>
-				`;
-				container.appendChild(div);
-			});
-		}
+        function addEvent() {
+            jsonData.events.push({ date: new Date().toISOString().split('T')[0], title: 'Nuovo evento', description: '', type: 'future' });
+            setDirty(true);
+            renderEvents();
+        }
 
-		// --- Divagazioni ---
-		function renderDivagazioni() {
-			const container = document.getElementById('divagazioni-list');
-			container.innerHTML = '';
-			jsonData.divagazioni.forEach((proj, index) => {
-				const div = document.createElement('div');
-				div.className = 'array-item';
-				div.innerHTML = `
-					<div class="controls-row">
-						<label class="checkbox-label"><input type="checkbox" ${proj.visible !== false ? 'checked' : ''} onchange="updateDivagazioneField(${index}, 'visible', this.checked)"> Visibile</label>
-						<div style="flex-grow:1"></div>
-						<button class="move-btn" onclick="moveDivagazione(${index}, -1)" ${index === 0 ? 'disabled' : ''}>⬆️</button>
-						<button class="move-btn" onclick="moveDivagazione(${index}, 1)" ${index === jsonData.divagazioni.length - 1 ? 'disabled' : ''}>⬇️</button>
-						<button class="remove-btn" onclick="removeDivagazione(${index})">✕</button>
-					</div>
-					<div class="field"><label>Titolo</label><input type="text" value="${proj.title}" onchange="updateDivagazioneField(${index}, 'title', this.value)"></div>
-					<div class="field"><label>Nome cartella (in /progetti/)</label><input type="text" value="${proj.folder}" onchange="updateDivagazioneField(${index}, 'folder', this.value)"></div>
-					<div class="field"><label>Descrizione</label><textarea onchange="updateDivagazioneField(${index}, 'description', this.value)">${proj.description || ''}</textarea></div>
-				`;
-				container.appendChild(div);
-			});
-		}
+        // --- Divagazioni ---
+        function renderDivagazioni() {
+            const container = document.getElementById('divagazioni-list');
+            container.innerHTML = '';
+            jsonData.divagazioni.forEach((proj, index) => {
+                const div = document.createElement('div');
+                div.className = 'array-item';
+                div.innerHTML = `
+                    <div class="controls-row">
+                        <label class="checkbox-label"><input type="checkbox" class="d-vis"> Visibile</label>
+                        <div style="flex:1"></div>
+                        <button type="button" class="move-btn up" ${index === 0 ? 'disabled' : ''}>⬆️</button>
+                        <button type="button" class="move-btn down" ${index === jsonData.divagazioni.length - 1 ? 'disabled' : ''}>⬇️</button>
+                        <button type="button" class="remove-btn">✕</button>
+                    </div>
+                    <div class="field"><label>Titolo</label><input type="text" class="d-title"></div>
+                    <div class="field"><label>Cartella (in /progetti/)</label><input type="text" class="d-folder"></div>
+                    <div class="field"><label>Descrizione</label><textarea class="d-desc"></textarea></div>
+                `;
+                const vis = div.querySelector('.d-vis');
+                const tIn = div.querySelector('.d-title');
+                const fIn = div.querySelector('.d-folder');
+                const deIn = div.querySelector('.d-desc');
 
-		function updateDivagazioneField(index, field, value) {
-			jsonData.divagazioni[index][field] = value;
-		}
+                vis.checked = proj.visible !== false;
+                tIn.value = proj.title || '';
+                fIn.value = proj.folder || '';
+                deIn.value = proj.description || '';
 
-		function moveDivagazione(index, direction) {
-			const newIndex = index + direction;
-			if (newIndex < 0 || newIndex >= jsonData.divagazioni.length) return;
-			const temp = jsonData.divagazioni[index];
-			jsonData.divagazioni[index] = jsonData.divagazioni[newIndex];
-			jsonData.divagazioni[newIndex] = temp;
-			renderDivagazioni();
-		}
+                vis.addEventListener('change', () => { proj.visible = vis.checked; setDirty(true); });
+                tIn.addEventListener('input', () => { proj.title = tIn.value; setDirty(true); });
+                fIn.addEventListener('input', () => { proj.folder = fIn.value; setDirty(true); });
+                deIn.addEventListener('input', () => { proj.description = deIn.value; setDirty(true); });
 
-		function removeDivagazione(index) {
-			jsonData.divagazioni.splice(index, 1);
-			renderDivagazioni();
-		}
+                div.querySelector('.up')?.addEventListener('click', () => moveArray('divagazioni', index, -1));
+                div.querySelector('.down')?.addEventListener('click', () => moveArray('divagazioni', index, 1));
+                div.querySelector('.remove-btn').addEventListener('click', () => {
+                    jsonData.divagazioni.splice(index, 1);
+                    setDirty(true);
+                    renderDivagazioni();
+                });
+                container.appendChild(div);
+            });
+        }
 
-		function addDivagazione() {
-			jsonData.divagazioni.push({
-				title: 'Nuova divagazione',
-				folder: 'nuovo-progetto',
-				description: 'Descrizione del progetto',
-				visible: true
-			});
-			renderDivagazioni();
-		}
-		
-		function addRecommended() { 
-			jsonData.recommended_links.push({name: 'Nuovo link', url: 'https://', description: '...', visible: true}); 
-			renderRecommended(); 
-		}
+        function addDivagazione() {
+            jsonData.divagazioni.push({ title: 'Nuova divagazione', folder: 'nuovo-progetto', description: '', visible: true });
+            setDirty(true);
+            renderDivagazioni();
+        }
 
         // --- Azioni globali ---
         async function saveData() {
+            if (!jsonData) return false;
+            const btn = document.getElementById('btn-save');
+            btn.disabled = true;
             try {
-                const response = await fetch('/api/data', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(jsonData) });
-                const result = await response.json();
-                if (result.success) showStatus('✅ Salvato!', 'success');
-            } catch (err) { showStatus('❌ Errore', 'error'); }
+                const res = await fetch('/api/data', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(jsonData)
+                });
+                const result = await res.json();
+                if (!res.ok || !result.success) throw new Error(result.message || result.error || 'Errore salvataggio');
+                setDirty(false);
+                showStatus('✅ Salvato in data.json.', 'success');
+                return true;
+            } catch (err) {
+                showStatus('❌ Errore salvataggio: ' + err.message, 'error');
+                return false;
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         async function runBuild() {
+            const btn = document.getElementById('btn-build');
+            btn.disabled = true;
             try {
                 showStatus('💾 Salvataggio e build in corso...', 'info');
-                await fetch('/api/data', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(jsonData) });
-                const buildResponse = await fetch('/api/build', { method: 'POST' });
-                const buildResult = await buildResponse.json();
-                if (buildResult.success) { showStatus('✅ Build completata!', 'success'); setTimeout(() => { refreshPreview(); }, 300); }
-                else { showStatus(' ' + buildResult.message, 'error'); }
-            } catch (err) { showStatus('❌ Errore build', 'error'); }
+                const saved = await saveData();
+                if (!saved) return;
+                const res = await fetch('/api/build', { method: 'POST' });
+                const result = await res.json();
+                if (!res.ok || !result.success) throw new Error(result.message || result.output || 'Build fallita');
+                showStatus('✅ Build completata!', 'success');
+                refreshPreview();
+            } catch (err) {
+                showStatus('❌ Errore build: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+            }
         }
 
-        function refreshPreview() { document.getElementById('preview-frame').src = '/preview?' + Date.now(); }
-        function openPreviewNewTab() { window.open('/preview?' + Date.now(), '_blank'); }
-        function showDeployModal() { document.getElementById('deploy-modal').classList.add('active'); }
-        function closeDeployModal() { document.getElementById('deploy-modal').classList.remove('active'); }
-        function copyDeployCommands() { navigator.clipboard.writeText(document.getElementById('deploy-commands').textContent).then(() => showStatus('📋 Copiato!', 'success')); }
-        function openLiveSite() { window.open('https://stefanodroghetti-site.pages.dev?v=' + Date.now(), '_blank'); }
+        function refreshPreview() {
+            document.getElementById('preview-frame').src = '/preview?' + Date.now();
+        }
+        function openPreviewNewTab() {
+            window.open('/preview?' + Date.now(), '_blank');
+        }
+        function showDeployModal() {
+            document.getElementById('deploy-modal').classList.add('active');
+        }
+        function closeDeployModal() {
+            document.getElementById('deploy-modal').classList.remove('active');
+        }
+        function copyDeployCommands() {
+            const txt = document.getElementById('deploy-commands').textContent;
+            navigator.clipboard.writeText(txt).then(() => showStatus('📋 Comandi copiati!', 'success'));
+        }
+        function openLiveSite() {
+            window.open('https://stefanodroghetti-site.pages.dev?v=' + Date.now(), '_blank');
+        }
 
+        document.getElementById('deploy-modal').addEventListener('click', e => {
+            if (e.target.id === 'deploy-modal') closeDeployModal();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeDeployModal();
+        });
+        window.addEventListener('beforeunload', e => {
+            if (isDirty) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        bindSimpleInputs();
         loadData();
     </script>
-<!-- ===== Kit dz: sezioni collassabili + indice sticky ===== -->
-<style>
-  #dz-index {
-    position: sticky; top: 0; z-index: 999;
-    background: #111; border-bottom: 3px solid #d90429;
-    padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px;
-  }
-  #dz-index button {
-    font: 600 .72rem/1 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em;
-    background: #f4f1ea; color: #111; border: 1px solid #f4f1ea; padding: 6px 8px; cursor: pointer;
-  }
-  #dz-index button:hover { background: #d90429; color: #fff; }
-  #dz-index button.dz-tutto { background: #d90429; color: #fff; }
-  .dz-section { border: 2px solid #111; background: #fff; margin: 16px 0; box-shadow: 4px 4px 0 rgba(0,0,0,.15); }
-  .dz-title { cursor: pointer; user-select: none; padding: 10px 12px; background: #f4f1ea; border-bottom: 2px solid transparent; }
-  .dz-title::before { content: '▸ '; color: #d90429; font-weight: 700; }
-  .dz-section.dz-open > .dz-title { background: #fff; border-bottom-color: #111; }
-  .dz-section.dz-open > .dz-title::before { content: '▾ '; }
-  .dz-body { padding: 12px; }
-  .dz-body[hidden] { display: none; }
-</style>
-<script>
-(function () {
-  /* Se un titolo non viene riconosciuto, aggiungilo qui (testo esatto della sezione): */
-  const TITOLI = [
-    'Informazioni sito', 'Impostazioni Sezioni', 'Prompt AI', 'Produzioni',
-    'Divagazioni (progetti interattivi)', 'Social', 'Supporto', 'Eventi',
-    'Link consigliati', 'E I COOKIES? (Privacy)', '👁️ Anteprima sito'
-  ];
-  const norm = s => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
-  const profondita = el => { let d = 0, n = el; while (n.parentElement) { d++; n = n.parentElement; } return d; };
 
-  function titoloPiuProfondo(testo) {
-    const t = norm(testo); let best = null, bestD = -1;
-    document.querySelectorAll('body *').forEach(el => {
-      if (norm(el.textContent) === t) {
-        const d = profondita(el);
-        if (d > bestD) { bestD = d; best = el; }
-      }
-    });
-    return best;
-  }
+    <!-- ===== Kit dz: sezioni collassabili + indice sticky ===== -->
+    <script>
+    (function () {
+        const TITOLI = [
+            'Informazioni sito', 'Impostazioni Sezioni', 'Prompt AI', 'Produzioni',
+            'Divagazioni (progetti interattivi)', 'Social', 'Supporto', 'Eventi',
+            'Link consigliati', 'E I COOKIES? (Privacy)'
+        ];
+        const norm = s => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        const profondita = el => { let d = 0, n = el; while (n.parentElement) { d++; n = n.parentElement; } return d; };
 
-  /* Passo 1: trova tutti i titoli (noti + eventuali h2/h3 sfuggiti) */
-  const titoli = [];
-  TITOLI.forEach(t => { const el = titoloPiuProfondo(t); if (el && !titoli.includes(el)) titoli.push(el); });
-  document.querySelectorAll('h2, h3').forEach(h => {
-    if (!titoli.includes(h) && !h.closest('.dz-body')) titoli.push(h);
-  });
-  const setTitoli = new Set(titoli);
-  const contieneTitoli = n => n.querySelector && titoli.some(t => n.contains(t));
+        function titoloPiuProfondo(testo) {
+            const t = norm(testo);
+            let best = null, bestD = -1;
+            document.querySelectorAll('#editor *').forEach(el => {
+                if (norm(el.textContent) === t) {
+                    const d = profondita(el);
+                    if (d > bestD) { bestD = d; best = el; }
+                }
+            });
+            return best;
+        }
 
-  /* Passo 2: impacchetta ogni sezione (chiusa di default) */
-  const sezioni = [];
-  titoli.forEach(titolo => {
-    const container = titolo.parentElement;
-    if (!container) return;
-    titolo.classList.add('dz-title');
-    container.classList.add('dz-section');
-    const body = document.createElement('div');
-    body.className = 'dz-body';
-    body.hidden = true;
-    const nodi = [];
-    let n = titolo.nextSibling;
-    while (n && !setTitoli.has(n) && !contieneTitoli(n)) { nodi.push(n); n = n.nextSibling; }
-    nodi.forEach(x => body.appendChild(x));
-    container.insertBefore(body, titolo.nextSibling);
-    titolo.addEventListener('click', () => apri(body, container, body.hidden));
-    sezioni.push({ titolo, container, body });
-  });
+        const titoli = [];
+        TITOLI.forEach(t => { const el = titoloPiuProfondo(t); if (el && !titoli.includes(el)) titoli.push(el); });
+        document.querySelectorAll('#editor h2, #editor h3').forEach(h => {
+            if (!titoli.includes(h) && !h.closest('.dz-body')) titoli.push(h);
+        });
+        const setTitoli = new Set(titoli);
+        const contieneTitoli = n => n.querySelector && titoli.some(t => n.contains(t));
 
-  function apri(body, container, forzaApri) {
-    body.hidden = !forzaApri;
-    container.classList.toggle('dz-open', forzaApri);
-  }
+        const sezioni = [];
+        titoli.forEach(titolo => {
+            const container = titolo.parentElement;
+            if (!container) return;
+            titolo.classList.add('dz-title');
+            container.classList.add('dz-section');
+            const body = document.createElement('div');
+            body.className = 'dz-body';
+            body.hidden = true;
+            const nodi = [];
+            let n = titolo.nextSibling;
+            while (n && !setTitoli.has(n) && !contieneTitoli(n)) { nodi.push(n); n = n.nextSibling; }
+            nodi.forEach(x => body.appendChild(x));
+            container.insertBefore(body, titolo.nextSibling);
+            titolo.addEventListener('click', () => apri(body, container, body.hidden));
+            sezioni.push({ titolo, container, body });
+        });
 
-  /* Passo 3: barra-indice sticky in cima */
-  const index = document.createElement('div');
-  index.id = 'dz-index';
-  sezioni.forEach(s => {
-    const b = document.createElement('button');
-    b.textContent = s.titolo.textContent.trim();
-    b.onclick = () => {
-      apri(s.body, s.container, true);
-      s.container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    index.appendChild(b);
-  });
-  const tutto = document.createElement('button');
-  tutto.className = 'dz-tutto';
-  tutto.textContent = 'Espandi/comprimi tutto';
-  tutto.onclick = () => {
-    const chiuse = sezioni.some(s => s.body.hidden);
-    sezioni.forEach(s => apri(s.body, s.container, chiuse));
-  };
-  index.appendChild(tutto);
-  document.body.insertBefore(index, document.body.firstChild);
-})();
-</script>
+        function apri(body, container, forzaApri) {
+            body.hidden = !forzaApri;
+            container.classList.toggle('dz-open', forzaApri);
+        }
+
+        const index = document.createElement('div');
+        index.id = 'dz-index';
+        sezioni.forEach(s => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = s.titolo.textContent.trim();
+            b.onclick = () => {
+                apri(s.body, s.container, true);
+                s.container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            index.appendChild(b);
+        });
+        const tutto = document.createElement('button');
+        tutto.type = 'button';
+        tutto.className = 'dz-tutto';
+        tutto.textContent = 'Espandi/comprimi tutto';
+        tutto.onclick = () => {
+            const chiuse = sezioni.some(s => s.body.hidden);
+            sezioni.forEach(s => apri(s.body, s.container, chiuse));
+        };
+        index.appendChild(tutto);
+        document.body.insertBefore(index, document.body.firstChild);
+    })();
+    </script>
 </body>
 </html>
-
