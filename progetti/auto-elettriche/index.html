@@ -8,112 +8,404 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 
 <style>
-  @font-face { font-family: 'Dosis'; font-style: normal; font-weight: 600; src: url('/fonts/Dosis-SemiBold.ttf') format('truetype'); }
-  @font-face { font-family: 'Dosis'; font-style: normal; font-weight: 700; src: url('/fonts/Dosis-Bold.ttf') format('truetype'); }
-  @font-face { font-family: 'Questrial'; font-style: normal; font-weight: 400; src: url('/fonts/Questrial-Regular.ttf') format('truetype'); }
+  @font-face { font-family: 'Dosis'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Dosis-Medium.ttf') format('truetype'); }
+  @font-face { font-family: 'Dosis'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/Dosis-SemiBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Dosis'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/Dosis-Bold.ttf') format('truetype'); }
+  @font-face { font-family: 'Questrial'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/Questrial-Regular.ttf') format('truetype'); }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Questrial', sans-serif; background: #e8e4dc; color: #111; line-height: 1.45; }
-  main { background: #f4f1ea; max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; box-shadow: 0 0 40px rgba(0,0,0,0.08); }
+  :root {
+    --ink: #121212;
+    --ink-soft: #4a4a4a;
+    --ink-muted: #767676;
+    --red: #d90429;
+    --red-hover: #b80322;
+    --red-soft: #ff6b81;
+    --paper: #f5f2eb;
+    --paper-deep: #ebe6dc;
+    --surface: #ffffff;
+    --line: rgba(18, 18, 18, 0.14);
+    --line-strong: #121212;
+    --max-w: 1120px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-  .page-header { position: relative; background: #111; padding: 0.8em 1.2rem; margin: -3rem -2rem 0; }
-  .page-header h1 { font-family: 'Dosis', sans-serif; font-weight: 700; color: #f4f1ea; font-size: clamp(1.6rem, 5vw, 2.6rem); text-transform: uppercase; letter-spacing: 0.02em; position: relative; z-index: 2; }
-  .page-header .arrow { position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 160%; width: clamp(100px, 22vw, 260px); background: #d90429; clip-path: polygon(0 50%, 25% 0, 25% 32%, 100% 32%, 100% 68%, 25% 68%, 25% 100%); z-index: 1; }
-  .header-rule { height: 7px; background: #111; margin: 1rem 0 1.4rem; }
-  .tagline { font-size: 1.05rem; color: #1a1a1a; border-left: 7px solid #d90429; padding-left: 1.1rem; margin: 0 0 1.5rem; max-width: 46em; }
-  .back-link { display: inline-block; font-family: 'Dosis', sans-serif; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; color: #111; text-decoration: none; border-bottom: 2px solid #111; margin-bottom: 2rem; letter-spacing: 0.05em; }
-  .back-link:hover { background: #d90429; color: #fff; border-bottom-color: #d90429; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: 'Questrial', sans-serif;
+    background: var(--paper-deep);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 2rem 1.5rem 3.5rem;
+  }
 
-  /* === CONVENZIONE CROMATICA UNIFICATA: Termica = Rosso (#d90429), Elettrica = Nero (#111) === */
-  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 1rem 0 2rem; }
-  .group { background: #fff; border: 2px solid #111; padding: 1.2rem; }
-  .group.termica { border-left: 6px solid #d90429; }
-  .group.elettrica { border-left: 6px solid #111; }
-  .group h3 { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 1rem; color: #111; }
-  .group.termica h3::before { content: "▮ "; color: #d90429; }
-  .group.elettrica h3::before { content: "▮ "; color: #111; }
-  .field { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; margin: 10px 0; }
-  .field label { font-size: 0.9rem; color: #333; cursor: pointer; }
-  .field input { width: 80px; padding: 6px 8px; border: 1px solid #111; font-family: 'Questrial', sans-serif; font-size: 0.95rem; text-align: right; background: #fff; }
-  .field input:focus { outline: 2px solid #d90429; outline-offset: 1px; }
-  .field .unit { font-size: 0.8rem; color: #555; font-family: 'Dosis', sans-serif; font-weight: 600; min-width: 70px; }
-  .field-sep { border-top: 1px dashed #aaa; margin: 12px 0 8px; padding-top: 8px; font-size: 0.75rem; color: #777; font-family: 'Dosis', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; }
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    background: var(--paper);
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 64px rgba(18, 18, 18, 0.08);
+    position: relative;
+    counter-reset: sezione;
+  }
 
-  .cost-display { margin-top: 1rem; padding: 0.8rem; background: #111; }
-  .group.termica .cost-display { border-left: 4px solid #d90429; }
-  .group.elettrica .cost-display { border-left: 4px solid #f4f1ea; }
-  .cost-display .label { font-family: 'Dosis', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #aaa; margin-bottom: 0.2rem; }
-  .cost-display .value { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.6rem; line-height: 1.1; }
-  .group.termica .cost-display .value { color: #d90429; }
-  .group.elettrica .cost-display .value { color: #f4f1ea; }
-  .cost-display .value small { font-size: 0.5em; font-weight: 500; color: #aaa; margin-left: 0.3em; }
-  .cost-display .sub { font-size: 0.75rem; color: #aaa; margin-top: 0.2rem; }
+  main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red) 28%, var(--ink) 28%, var(--ink) 100%);
+  }
 
-  .savings { background: #111; color: #f4f1ea; padding: 1.5rem; margin: 2rem 0; border-left: 6px solid #d90429; box-shadow: 6px 6px 0 rgba(217,4,41,0.35); }
-  .savings h3 { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; color: #f4f1ea; border-bottom: 2px solid #d90429; padding-bottom: 0.5rem; margin-bottom: 1rem; }
-  .savings h3::before { content: "▶ "; color: #d90429; }
-  .savings-km { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 1rem; font-size: 0.85rem; color: #aaa; flex-wrap: wrap; }
-  .savings-km input { width: 90px; padding: 5px 7px; border: 1px solid #555; background: #1a1a1a; color: #f4f1ea; font-family: 'Questrial', sans-serif; text-align: right; }
-  .savings-km input:focus { outline: 2px solid #d90429; outline-offset: 1px; }
-  .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1rem; }
-  .savings-item { background: #1a1a1a; border: 1px solid #333; padding: 12px 8px; text-align: center; }
-  .savings-item .val { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.5rem; color: #f4f1ea; }
-  .savings-item .lbl { font-size: 0.72rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
-  .savings-note { font-size: 0.9rem; color: #ccc; border-top: 1px dashed #444; padding-top: 0.8rem; }
-  .savings-note strong.termica { color: #ff6b81; }
-  .savings-note strong.elettrica { color: #f4f1ea; text-decoration: underline; text-decoration-color: #f4f1ea; }
+  h1, h2, h3 {
+    font-family: 'Dosis', sans-serif;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.08;
+  }
 
-  .break-even { background: #fff; border: 2px solid #111; padding: 1.5rem; margin: 2rem 0; box-shadow: 6px 6px 0 #d90429; }
-  .break-even h3 { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #d90429; }
-  .break-even h3::before { content: "▶ "; color: #d90429; }
-  .be-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .be-item { background: #f4f1ea; border: 1px solid #111; padding: 12px 8px; text-align: center; }
-  .be-item .val { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.4rem; color: #d90429; }
-  .be-item .lbl { font-size: 0.75rem; color: #555; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  /* Header costruttivista allineato alla home */
+  .site-header { margin-bottom: 2rem; }
+  .header-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    width: 100%;
+    background: var(--ink);
+    padding: 0.65rem 0 0.65rem 1.25rem;
+    overflow: hidden;
+  }
+  .header-band h1 {
+    position: relative;
+    z-index: 2;
+    color: var(--paper);
+    font-size: clamp(1.75rem, 4.4vw, 2.95rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .header-arrow {
+    --arrow-h: clamp(36px, 4.8vw, 52px);
+    --head-w: calc(var(--arrow-h) * 0.866);
+    --shaft-h: calc(var(--arrow-h) * 0.56);
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: calc(var(--head-w) + 24px);
+    height: var(--arrow-h);
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    transition: transform 0.35s var(--ease);
+  }
+  .header-arrow::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0;
+    height: 0;
+    border-top: calc(var(--arrow-h) / 2) solid transparent;
+    border-bottom: calc(var(--arrow-h) / 2) solid transparent;
+    border-right: var(--head-w) solid var(--red);
+  }
+  .header-arrow::after {
+    content: "";
+    flex: 1 1 auto;
+    height: var(--shaft-h);
+    margin-left: -1px;
+    background: var(--red);
+  }
+  .header-band:hover .header-arrow { transform: translateX(-6px); }
+
+  .header-rule { height: 6px; background: var(--ink); width: 100%; margin: 0.85rem 0 1.25rem; }
+  .tagline {
+    font-size: clamp(1.1rem, 2.1vw, 1.35rem);
+    color: var(--ink);
+    line-height: 1.4;
+    border-left: 4px solid var(--red);
+    padding-left: 1.1rem;
+    max-width: 58ch;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    margin-bottom: 2.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--line-strong);
+    padding: 0.2rem 0;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .back-link:hover { color: var(--red); border-bottom-color: var(--red); }
+  .page-kicker {
+    font-family: 'Dosis', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+  }
+
+  /* Sezioni con ritmo Bauhaus */
+  section.sheet-section {
+    position: relative;
+    counter-increment: sezione;
+    margin: 2.75rem 0;
+    padding-top: 1.65rem;
+    border-top: 2px solid var(--ink);
+  }
+  section.sheet-section::before {
+    content: "§ " counter(sezione, decimal-leading-zero);
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translateY(-100%);
+    background: var(--paper);
+    color: var(--ink-muted);
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+    padding: 0.15rem 0.55rem;
+    font-family: 'Dosis', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  section.sheet-section::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 48px;
+    height: 4px;
+    background: var(--red);
+  }
+
+  /* === CONVENZIONE CROMATICA UNIFICATA: Termica = Rosso (#d90429), Elettrica = Nero (#121212) === */
+  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; border-top: none !important; padding-top: 0 !important; margin-top: 0 !important; }
+  .inputs::before, .inputs::after { display: none; }
+
+  .group {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ink);
+    padding: 1.35rem;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .group:hover { border-color: rgba(18, 18, 18, 0.35); box-shadow: 0 8px 24px rgba(18, 18, 18, 0.06); }
+  .group.termica { border-top-color: var(--red); }
+  .group.elettrica { border-top-color: var(--ink); }
+
+  .group h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .group.termica h3::before { content: "■"; color: var(--red); font-size: 0.75rem; }
+  .group.elettrica h3::before { content: "■"; color: var(--ink); font-size: 0.75rem; }
+
+  .field { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; margin: 0.65rem 0; }
+  .field label { font-size: 0.92rem; color: var(--ink-soft); cursor: pointer; }
+  .field input {
+    width: 86px;
+    padding: 0.42rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    font-family: 'Questrial', sans-serif;
+    font-size: 0.95rem;
+    text-align: right;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .field input:focus { outline: 2px solid var(--red); outline-offset: 1px; background: var(--surface); }
+  .field .unit { font-size: 0.8rem; color: var(--ink-muted); font-family: 'Dosis', sans-serif; font-weight: 700; min-width: 72px; }
+  .field-sep {
+    border-top: 1px dashed var(--line);
+    margin: 0.95rem 0 0.55rem;
+    padding-top: 0.65rem;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .cost-display { margin-top: 1.1rem; padding: 0.9rem 1rem; background: var(--ink); }
+  .group.termica .cost-display { border-left: 4px solid var(--red); }
+  .group.elettrica .cost-display { border-left: 4px solid var(--paper); }
+  .cost-display .label { font-family: 'Dosis', sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(245, 242, 235, 0.7); margin-bottom: 0.2rem; }
+  .cost-display .value { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.65rem; line-height: 1.1; }
+  .group.termica .cost-display .value { color: var(--red-soft); }
+  .group.elettrica .cost-display .value { color: var(--paper); }
+  .cost-display .value small { font-size: 0.5em; font-weight: 500; color: rgba(245, 242, 235, 0.72); margin-left: 0.35em; }
+  .cost-display .sub { font-size: 0.8rem; color: rgba(245, 242, 235, 0.72); margin-top: 0.25rem; }
+
+  .savings {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.65rem;
+    border-left: 4px solid var(--red);
+  }
+  .savings h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--paper);
+    border-bottom: 1px solid rgba(245, 242, 235, 0.2);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .savings h3::before { content: "■"; color: var(--red); font-size: 0.72rem; }
+  .savings-km { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 1.1rem; font-size: 0.9rem; color: rgba(245, 242, 235, 0.8); flex-wrap: wrap; }
+  .savings-km input {
+    width: 96px;
+    padding: 0.38rem 0.55rem;
+    border: 1px solid rgba(245, 242, 235, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--paper);
+    font-family: 'Questrial', sans-serif;
+    text-align: right;
+  }
+  .savings-km input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+  .savings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-bottom: 1rem; }
+  .savings-item { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(245, 242, 235, 0.16); padding: 0.9rem 0.65rem; text-align: center; }
+  .savings-item .val { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.55rem; color: var(--paper); }
+  .savings-item .lbl { font-size: 0.74rem; color: rgba(245, 242, 235, 0.72); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.25rem; }
+  .savings-note { font-size: 0.95rem; color: rgba(245, 242, 235, 0.88); border-top: 1px dashed rgba(245, 242, 235, 0.25); padding-top: 0.9rem; }
+  .savings-note strong.termica { color: var(--red-soft); }
+  .savings-note strong.elettrica { color: var(--paper); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+
+  .break-even {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ink);
+    padding: 1.65rem;
+  }
+  .break-even h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .break-even h3::before { content: "■"; color: var(--red); font-size: 0.72rem; }
+  .be-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 1rem; }
+  .be-item { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); padding: 0.9rem 0.65rem; text-align: center; }
+  .be-item .val { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 1.45rem; color: var(--red); }
+  .be-item .lbl { font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
 
   /* === GRAFICO SVG === */
-  .ev-graph-container { background: #fff; border: 2px solid #111; box-shadow: 6px 6px 0 #111; padding: 2rem 1.5rem 1.5rem; margin: 2rem 0; position: relative; }
-  .ev-graph-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #d90429; }
-  .ev-graph-title { font-family: 'Dosis', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 1.1rem; color: #111; letter-spacing: 0.05em; }
-  .ev-graph-title::before { content: "▶ "; color: #d90429; }
-  .ev-max-control { display: flex; align-items: center; gap: 6px; font-family: 'Dosis', sans-serif; font-size: 0.85rem; font-weight: 600; color: #555; }
-  .ev-max-control input { width: 90px; padding: 4px 6px; border: 1px solid #111; font-family: 'Questrial', sans-serif; font-size: 0.9rem; text-align: right; background: #f4f1ea; }
-  .ev-max-control input:focus { outline: 2px solid #d90429; outline-offset: 1px; background: #fff; }
+  .ev-graph-container {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--red);
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+  .ev-graph-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .ev-graph-title {
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .ev-graph-title::before { content: "■"; color: var(--red); font-size: 0.72rem; }
+  .ev-max-control { display: flex; align-items: center; gap: 6px; font-family: 'Dosis', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+  .ev-max-control input { width: 96px; padding: 0.35rem 0.55rem; border: 1px solid var(--line-strong); font-family: 'Questrial', sans-serif; font-size: 0.9rem; text-align: right; background: var(--paper); color: var(--ink); }
+  .ev-max-control input:focus { outline: 2px solid var(--red); outline-offset: 1px; background: var(--surface); }
 
   .ev-svg { width: 100%; height: auto; display: block; overflow: visible; cursor: crosshair; touch-action: pan-y; }
-  .ev-svg text { font-family: 'Questrial', sans-serif; fill: #111; font-size: 12px; user-select: none; }
-  .ev-svg .axis-line { stroke: #111; stroke-width: 2; }
-  .ev-svg .grid-line { stroke: #e8e4dc; stroke-width: 1; }
-  .ev-svg .line-termica { stroke: #d90429; stroke-width: 3; fill: none; }
-  .ev-svg .line-elettrica { stroke: #111; stroke-width: 3; fill: none; }
+  .ev-svg text { font-family: 'Questrial', sans-serif; fill: var(--ink); font-size: 12px; user-select: none; }
+  .ev-svg .axis-line { stroke: var(--ink); stroke-width: 2; }
+  .ev-svg .grid-line { stroke: var(--paper-deep); stroke-width: 1; }
+  .ev-svg .line-termica { stroke: var(--red); stroke-width: 3; fill: none; }
+  .ev-svg .line-elettrica { stroke: var(--ink); stroke-width: 3; fill: none; }
   .ev-svg .area-diff { opacity: 0.12; pointer-events: none; }
 
   .ev-tooltip { pointer-events: none; opacity: 0; transition: opacity 0.1s ease; }
   .ev-tooltip.visible { opacity: 1; }
-  .ev-tooltip rect { fill: #f4f1ea; stroke: #111; stroke-width: 1.5; }
-  .ev-tooltip text { font-family: 'Questrial', sans-serif; font-size: 10px; fill: #111; }
-  .ev-tooltip .tt-red { fill: #d90429; }
+  .ev-tooltip rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+  .ev-tooltip text { font-family: 'Questrial', sans-serif; font-size: 10px; fill: var(--ink); }
+  .ev-tooltip .tt-red { fill: var(--red); }
 
-  .ev-crosshair { stroke: #111; stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0; pointer-events: none; }
+  .ev-crosshair { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0; pointer-events: none; }
   .ev-crosshair.visible { opacity: 0.4; }
-  .ev-crosshair-diff { stroke: #111; stroke-width: 3; opacity: 0; pointer-events: none; }
+  .ev-crosshair-diff { stroke: var(--ink); stroke-width: 3; opacity: 0; pointer-events: none; }
   .ev-crosshair-diff.visible { opacity: 0.75; }
 
-  .ev-legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.95rem; flex-wrap: wrap; }
-  .ev-legend-item { display: flex; align-items: center; gap: 0.4rem; }
+  .ev-legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; flex-wrap: wrap; }
+  .ev-legend-item { display: flex; align-items: center; gap: 0.45rem; }
   .ev-legend-swatch { width: 24px; height: 4px; display: inline-block; }
-  .ev-summary { margin-top: 1rem; padding: 0.8rem 1rem; background: #f4f1ea; border: 2px solid #111; font-family: 'Questrial', sans-serif; font-size: 1rem; line-height: 1.5; }
+  .ev-summary { margin-top: 1rem; padding: 0.9rem 1.1rem; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); font-size: 1rem; line-height: 1.55; }
   .ev-summary strong { font-family: 'Dosis', sans-serif; font-weight: 700; }
-  .ev-summary .elettrica { color: #111; }
-  .ev-summary .termica { color: #d90429; }
+  .ev-summary .elettrica { color: var(--ink); }
+  .ev-summary .termica { color: var(--red); }
 
-  .method-note { margin-top: 0.8rem; font-size: 0.82rem; color: #555; line-height: 1.45; border-left: 3px solid #111; padding-left: 0.75rem; }
+  .method-note { margin-top: 0.95rem; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.5; border-left: 3px solid var(--ink-muted); padding-left: 0.85rem; }
 
-  .page-footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 2px solid #111; font-size: 0.85rem; color: #555; font-family: 'Dosis', sans-serif; letter-spacing: 0.05em; }
+  .page-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+    font-family: 'Dosis', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: center;
+  }
 
   @media (max-width: 800px) {
-    main { padding: 2rem 1rem; }
-    .page-header { margin: -2rem -1rem 0; }
+    body { padding: 0 0 2.5rem; background: var(--paper); }
+    main { border: none; box-shadow: none; padding: 1.75rem 1.1rem; }
+    .header-band { gap: 0.75rem; padding: 0.55rem 0 0.55rem 0.9rem; }
+    .header-band h1 { font-size: clamp(1.4rem, 5.8vw, 2.05rem); }
+    .header-arrow { --arrow-h: 30px; min-width: calc(var(--head-w) + 12px); }
     .inputs { grid-template-columns: 1fr; }
     .be-grid { grid-template-columns: repeat(2, 1fr); }
     .savings-grid { grid-template-columns: 1fr; }
@@ -124,13 +416,19 @@
 <body>
 
 <main>
-  <header class="page-header">
-    <h1>Termica vs Elettrica</h1>
-    <div class="arrow" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-band">
+      <h1>Termica vs Elettrica</h1>
+      <div class="header-arrow" aria-hidden="true"></div>
+    </div>
+    <div class="header-rule" aria-hidden="true"></div>
+    <p class="tagline">Confronto del costo per km e punto di pareggio tra i due sistemi di propulsione.</p>
   </header>
-  <div class="header-rule" aria-hidden="true"></div>
-  <p class="tagline">Confronto del costo per km e punto di pareggio tra i due sistemi di propulsione.</p>
-  <a href="/" class="back-link">◀ Torna alla pagina principale</a>
+
+  <div class="top-bar">
+    <a href="/" class="back-link">◀ Torna alla pagina principale</a>
+    <span class="page-kicker">Divagazioni · Calcolatore operativo</span>
+  </div>
 
   <section class="inputs" aria-label="Parametri di calcolo">
     <div class="group termica">
@@ -184,7 +482,7 @@
     </div>
   </section>
 
-  <section class="savings" aria-label="Riepilogo risparmio annuo">
+  <section class="sheet-section savings" aria-label="Riepilogo risparmio annuo">
     <h3>Conviene davvero? Due calcoli al volo</h3>
     <div class="savings-km">
       <label for="kmAnno">Percorrenza annua:</label>
@@ -199,9 +497,9 @@
     <p class="savings-note" id="savingsNote" aria-live="polite">Inserisci i valori per vedere il conto.</p>
   </section>
 
-  <section class="break-even" aria-label="Punto di pareggio">
+  <section class="sheet-section break-even" aria-label="Punto di pareggio">
     <h3>Punto di pareggio attuale</h3>
-    <p style="font-size:0.85rem; color:#555; margin-bottom:12px;">Il valore che ciascun parametro dovrebbe assumere perché i costi per km coincidano.</p>
+    <p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:12px;">Il valore che ciascun parametro dovrebbe assumere perché i costi per km coincidano.</p>
     <div class="be-grid">
       <div class="be-item"><div class="val" id="bePrezzoBenzina">—</div><div class="lbl">€/L benzina</div></div>
       <div class="be-item"><div class="val" id="beConsumoBenzina">—</div><div class="lbl">km/L termica</div></div>
@@ -211,7 +509,7 @@
   </section>
 
   <!-- === GRAFICO CONFRONTO OPERATIVO (SVG) === -->
-  <section class="ev-graph-container" aria-label="Grafico costo cumulativo">
+  <section class="sheet-section ev-graph-container" aria-label="Grafico costo cumulativo">
     <div class="ev-graph-header">
       <div class="ev-graph-title">Costo cumulativo: Termica vs Elettrica</div>
       <div class="ev-max-control">
@@ -222,8 +520,8 @@
     </div>
     <svg id="evGraph" class="ev-svg" viewBox="0 0 600 350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafico comparativo del costo cumulativo tra auto termica e auto elettrica in funzione dei chilometri percorsi."></svg>
     <div class="ev-legend">
-      <span class="ev-legend-item"><span class="ev-legend-swatch" style="background:#d90429"></span> Termica</span>
-      <span class="ev-legend-item"><span class="ev-legend-swatch" style="background:#111"></span> Elettrica</span>
+      <span class="ev-legend-item"><span class="ev-legend-swatch" style="background:var(--red)"></span> Termica</span>
+      <span class="ev-legend-item"><span class="ev-legend-swatch" style="background:var(--ink)"></span> Elettrica</span>
     </div>
     <div id="evSummary" class="ev-summary" aria-live="polite">Inserisci i valori sopra per vedere il confronto.</div>
     <p class="method-note">
@@ -231,8 +529,9 @@
     </p>
   </section>
 
-  <br><br>
-  <a href="/" class="back-link">◀ Torna alla pagina principale</a>
+  <div class="top-bar" style="border-bottom:none; margin-bottom:0;">
+    <a href="/" class="back-link">◀ Torna alla pagina principale</a>
+  </div>
   <footer class="page-footer">Divagazione di Stefano Droghetti · Calcoli puramente indicativi</footer>
 </main>
 
@@ -251,7 +550,7 @@
       case 'prezzoKwh':
         return isFinite(cT) && p.kwh100 > 0 ? (cT * 100) / p.kwh100 : Infinity;
       case 'kwh100':
-        return isFinite(cT) && p.prezzoKwh > 0 ? (cT * 100) / p.prezzoKwh : Infinity;
+        return isFinite(cT) && p.prezzoKwh > 0 ? (cT * 100) / p.kwh100 : Infinity;
     }
   }
 
@@ -347,7 +646,6 @@
     }
   }
 
-  // === Grafico SVG con Tooltip Adattivo, Crosshair Differenziale e Fix Touch ===
   (function() {
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const W = 600, H = 350;
@@ -394,7 +692,6 @@
       const xScale = (km) => PAD.left + (km / maxKm) * plotW;
       const yScale = (euro) => PAD.top + plotH - (euro / maxEuro) * plotH;
 
-      // Griglia Y
       const nGridY = 5;
       for (let i = 0; i <= nGridY; i++) {
         const euro = (maxEuro / nGridY) * i;
@@ -403,11 +700,9 @@
         svg.appendChild(elSvg('text', { x: PAD.left - 8, y: y + 4, 'text-anchor': 'end' }, Math.round(euro).toLocaleString('it-IT') + ' €'));
       }
 
-      // Assi
       svg.appendChild(elSvg('line', { x1: PAD.left, x2: W - PAD.right, y1: PAD.top + plotH, y2: PAD.top + plotH, class: 'axis-line' }));
       svg.appendChild(elSvg('line', { x1: PAD.left, x2: PAD.left, y1: PAD.top, y2: PAD.top + plotH, class: 'axis-line' }));
 
-      // Label X
       const nLabelX = 5;
       for (let i = 0; i <= nLabelX; i++) {
         const km = (maxKm / nLabelX) * i;
@@ -418,7 +713,6 @@
       const termEnd = (costo100T / 100) * maxKm;
       const elecEnd = (costo100E / 100) * maxKm;
 
-      // Area di differenza (colore della soluzione che costa meno: nero se vince elettrica, rosso se vince termica)
       const points = [
         xScale(0) + ',' + yScale(0),
         xScale(maxKm) + ',' + yScale(termEnd),
@@ -426,26 +720,22 @@
       ].join(' ');
       svg.appendChild(elSvg('polygon', {
         points,
-        fill: costo100T >= costo100E ? '#111' : '#d90429',
+        fill: costo100T >= costo100E ? '#121212' : '#d90429',
         class: 'area-diff'
       }));
 
-      // Linee: termica rossa, elettrica nera
       svg.appendChild(elSvg('line', { x1: xScale(0), y1: yScale(0), x2: xScale(maxKm), y2: yScale(termEnd), class: 'line-termica' }));
       svg.appendChild(elSvg('line', { x1: xScale(0), y1: yScale(0), x2: xScale(maxKm), y2: yScale(elecEnd), class: 'line-elettrica' }));
 
-      // Crosshair base e segmento differenza
       svg.appendChild(elSvg('line', { id: 'evCrosshair', y1: PAD.top, y2: PAD.top + plotH, class: 'ev-crosshair' }));
       svg.appendChild(elSvg('line', { id: 'evCrosshairDiff', class: 'ev-crosshair-diff' }));
 
-      // Tooltip
       const ttG = elSvg('g', { id: 'evTooltip', class: 'ev-tooltip' });
       ttG.appendChild(elSvg('rect', { rx: '2', ry: '2' }));
       ttG.appendChild(elSvg('text', { id: 'ttLine1' }));
       ttG.appendChild(elSvg('text', { id: 'ttLine2' }));
       svg.appendChild(ttG);
 
-      // Summary narrativo sicuro (senza innerHTML)
       const diff100 = costo100T - costo100E;
       const diffAnno = (diff100 / 100) * kmAnno;
       const kmFmt = kmAnno.toLocaleString('it-IT');

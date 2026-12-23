@@ -13,17 +13,27 @@
   @font-face {
     font-family: 'Dosis';
     font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/Dosis-Medium.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Dosis';
+    font-style: normal;
     font-weight: 600;
+    font-display: swap;
     src: url('/fonts/Dosis-SemiBold.ttf') format('truetype');
   }
   @font-face {
     font-family: 'Dosis';
     font-style: normal;
     font-weight: 700;
+    font-display: swap;
     src: url('/fonts/Dosis-Bold.ttf') format('truetype');
   }
   @font-face {
     font-family: 'Questrial';
+    font-display: swap;
     src: url('/fonts/Questrial-Regular.ttf') format('truetype');
   }
   /* WenKai GB — SIL OFL 1.1 — calligrafico SOLO per gli hanzi */
@@ -52,175 +62,262 @@
 
   /* === Token === */
   :root {
-    --ink: #111;
+    --ink: #121212;
+    --ink-soft: #4a4a4a;
+    --ink-muted: #767676;
     --red: #d90429;
-    --paper: #f4f1ea;
-    --desk: #e8e4dc;
+    --red-hover: #b80322;
+    --red-soft: #ff6b81;
+    --paper: #f5f2eb;
+    --paper-deep: #ebe6dc;
+    --surface: #ffffff;
+    --line: rgba(18, 18, 18, 0.14);
+    --line-strong: #121212;
+    --max-w: 1120px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     /* Grana della carta: SVG inline, nessun asset esterno, nessun filter (non appiattisce il 3D) */
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
     --flip-ms: 560ms; /* allineato a FLIP_MS nel JS */
   }
 
   /* === Base costruttivista === */
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body {
     font-family: 'Questrial', sans-serif;
-    background: #e8e4dc;
-    color: #111;
-    line-height: 1.45;
-    scrollbar-color: #111 #ddd8ce;
+    background: var(--paper-deep);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 2rem 1.5rem 3.5rem;
+    scrollbar-color: var(--ink) var(--paper-deep);
     scrollbar-width: thin;
   }
   ::-webkit-scrollbar { width: 12px; height: 12px; }
-  ::-webkit-scrollbar-track { background: #ddd8ce; border-left: 2px solid #111; }
-  ::-webkit-scrollbar-thumb { background: #111; border: 2px solid #ddd8ce; }
-  ::-webkit-scrollbar-thumb:hover { background: #d90429; }
-  ::selection { background: #d90429; color: #fff; }
+  ::-webkit-scrollbar-track { background: var(--paper-deep); border-left: 1px solid var(--line); }
+  ::-webkit-scrollbar-thumb { background: var(--ink); border: 2px solid var(--paper-deep); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+  ::selection { background: var(--red); color: #fff; }
 
   main {
-    background: #f4f1ea;
-    max-width: 1200px;
+    max-width: var(--max-w);
     margin: 0 auto;
-    padding: 3rem 2rem;
-    box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    background: var(--paper);
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 64px rgba(18, 18, 18, 0.08);
+    position: relative;
+  }
+  main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red) 28%, var(--ink) 28%, var(--ink) 100%);
   }
 
-  /* === Header costruttivista === */
-  .page-header {
+  /* === Header costruttivista allineato alla home === */
+  .site-header { margin-bottom: 2rem; }
+  .header-band {
     position: relative;
-    background: #111;
-    padding: 0.8em 1.2rem;
-    margin: -3rem -2rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    width: 100%;
+    background: var(--ink);
+    padding: 0.65rem 0 0.65rem 1.25rem;
+    overflow: hidden;
   }
-  .page-header h1 {
-    font-family: 'Dosis', sans-serif;
-    font-weight: 700;
-    color: #f4f1ea;
-    font-size: clamp(1.6rem, 5vw, 2.6rem);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+  .header-band h1 {
     position: relative;
     z-index: 2;
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    color: var(--paper);
+    font-size: clamp(1.75rem, 4.4vw, 2.95rem);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
   }
-  .page-header .arrow {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 160%;
-    width: clamp(100px, 22vw, 260px);
-    background: #d90429;
-    clip-path: polygon(0 50%, 25% 0, 25% 32%, 100% 32%, 100% 68%, 25% 68%, 25% 100%);
+  .header-arrow {
+    --arrow-h: clamp(36px, 4.8vw, 52px);
+    --head-w: calc(var(--arrow-h) * 0.866);
+    --shaft-h: calc(var(--arrow-h) * 0.56);
+    position: relative;
     z-index: 1;
+    flex: 1 1 auto;
+    min-width: calc(var(--head-w) + 24px);
+    height: var(--arrow-h);
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    transition: transform 0.35s var(--ease);
   }
-  .header-rule { height: 7px; background: #111; margin: 1rem 0 1.4rem; }
+  .header-arrow::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0;
+    height: 0;
+    border-top: calc(var(--arrow-h) / 2) solid transparent;
+    border-bottom: calc(var(--arrow-h) / 2) solid transparent;
+    border-right: var(--head-w) solid var(--red);
+  }
+  .header-arrow::after {
+    content: "";
+    flex: 1 1 auto;
+    height: var(--shaft-h);
+    margin-left: -1px;
+    background: var(--red);
+  }
+  .header-band:hover .header-arrow { transform: translateX(-6px); }
+
+  .header-rule { height: 6px; background: var(--ink); width: 100%; margin: 0.85rem 0 1.25rem; }
   .tagline {
-    font-size: 1.05rem;
-    color: #1a1a1a;
-    border-left: 7px solid #d90429;
-    padding-left: 1.1rem;
-    margin: 0 0 1.5rem;
-    max-width: 46em;
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    color: var(--ink);
+    line-height: 1.5;
+    border-left: 4px solid var(--red);
+    padding-left: 1.15rem;
+    max-width: 66ch;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    margin-bottom: 2.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
   }
   .back-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-family: 'Dosis', sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
     font-size: 0.85rem;
-    color: #111;
+    letter-spacing: 0.08em;
+    color: var(--ink);
     text-decoration: none;
-    border-bottom: 2px solid #111;
-    margin-bottom: 2rem;
-    letter-spacing: 0.05em;
+    border-bottom: 1.5px solid var(--line-strong);
+    padding: 0.2rem 0;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
   }
-  .back-link:hover { background: #d90429; color: #fff; border-bottom-color: #d90429; }
+  .back-link:hover { color: var(--red); border-bottom-color: var(--red); }
+  .page-kicker {
+    font-family: 'Dosis', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+  }
 
   /* === Pannelli === */
-  .group { background: #fff; border: 2px solid #111; padding: 1.2rem; margin-bottom: 20px; }
-  .group.rossa { border-left: 6px solid #d90429; }
-  .group.nera { border-left: 6px solid #111; }
+  .group {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ink);
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .group.rossa { border-top-color: var(--red); }
+  .group.nera { border-top-color: var(--ink); }
   .group h3 {
     font-family: 'Dosis', sans-serif;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     margin-bottom: 1rem;
-    color: #111;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
   }
-  .group.rossa h3::before { content: "▮ "; color: #d90429; }
-  .group.nera h3::before { content: "▮ "; color: #111; }
+  .group.rossa h3::before { content: "■"; color: var(--red); font-size: 0.72rem; }
+  .group.nera h3::before { content: "■"; color: var(--ink); font-size: 0.72rem; }
   .group h4 {
     font-family: 'Dosis', sans-serif;
     font-weight: 700;
-    font-size: 1rem;
-    margin: 12px 0 6px;
-    color: #d90429;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.98rem;
+    margin: 1rem 0 0.4rem;
+    color: var(--red);
   }
-  .group p { font-size: 0.92rem; margin-bottom: 10px; }
-  .group a { color: #d90429; }
+  .group p { font-size: 0.95rem; margin-bottom: 0.75rem; max-width: 74ch; }
+  .group a { color: var(--ink); border-bottom: 1px solid var(--line-strong); text-decoration: none; }
+  .group a:hover { color: var(--red); border-bottom-color: var(--red); }
 
   /* === Pulsanti e toolbar === */
-  .fc-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  .fc-toolbar { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin: 0.75rem 0; }
   .fc-btn {
     font-family: 'Dosis', sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
-    background: #fff;
-    border: 2px solid #111;
-    padding: 8px 12px;
+    letter-spacing: 0.06em;
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    padding: 0.52rem 0.9rem;
     cursor: pointer;
-    box-shadow: 3px 3px 0 #111;
-    color: #111;
-    transition: background 0.14s, color 0.14s, box-shadow 0.14s, transform 0.14s;
+    box-shadow: 2px 2px 0 var(--ink);
+    color: var(--ink);
+    transition: background 0.16s var(--ease), color 0.16s var(--ease), box-shadow 0.16s var(--ease), transform 0.16s var(--ease);
   }
-  .fc-btn:hover:not(:disabled) { background: #111; color: #f4f1ea; }
-  .fc-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
-  .fc-btn:focus-visible { outline: 3px solid #d90429; outline-offset: 2px; }
-  .fc-btn.red { border-color: #d90429; box-shadow: 3px 3px 0 #d90429; color: #d90429; }
-  .fc-btn.red:hover:not(:disabled) { background: #d90429; color: #fff; }
-  .fc-btn.red:active:not(:disabled) { box-shadow: 1px 1px 0 #d90429; }
-  .fc-btn.active { background: #d90429; color: #fff; border-color: #111; box-shadow: 3px 3px 0 #111; }
+  .fc-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .fc-btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .fc-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  .fc-btn.red { border-color: var(--red); box-shadow: 2px 2px 0 var(--red); color: var(--red); }
+  .fc-btn.red:hover:not(:disabled) { background: var(--red); color: #fff; }
+  .fc-btn.red:active:not(:disabled) { box-shadow: 1px 1px 0 var(--red); }
+  .fc-btn.active { background: var(--red); color: #fff; border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
   .fc-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
   .fc-btn .ico { width: 13px; height: 13px; vertical-align: -2px; margin-right: 6px; transition: transform 0.3s; }
   .fc-btn.turnback .ico { transform: scaleX(-1); }
-  .fc-btn.small { font-size: 0.72rem; padding: 6px 10px; }
+  .fc-btn.small { font-size: 0.72rem; padding: 0.42rem 0.75rem; }
   .fc-check {
     display: inline-flex; align-items: center; gap: 6px;
-    font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.85rem;
-    text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; user-select: none;
+    font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; user-select: none;
   }
-  .fc-check input { width: 16px; height: 16px; accent-color: #d90429; cursor: pointer; }
-  .fc-input { border: 2px solid #111; padding: 8px 10px; font-family: 'Questrial', sans-serif; font-size: 0.9rem; background: #fff; }
-  .fc-input:focus { outline: 2px solid #d90429; outline-offset: 1px; }
-  .fc-msg { font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.85rem; color: #d90429; min-height: 1.2em; }
-  .fc-meta { font-size: 0.78rem; color: #666; margin-top: 6px; }
-  .fc-meta a { color: #d90429; }
+  .fc-check input { width: 16px; height: 16px; accent-color: var(--red); cursor: pointer; }
+  .fc-input { border: 1.5px solid var(--ink); padding: 0.5rem 0.7rem; font-family: 'Questrial', sans-serif; font-size: 0.92rem; background: var(--paper); color: var(--ink); }
+  .fc-input:focus { outline: 2px solid var(--red); outline-offset: 1px; background: var(--surface); }
+  .fc-msg { font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--red); min-height: 1.2em; }
+  .fc-meta { font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.5rem; }
+  .fc-meta a { color: var(--red); }
   .fc-hint {
-    font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.75rem;
-    text-transform: uppercase; letter-spacing: 0.05em; color: #777; margin: 2px 0 6px;
+    font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.76rem;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin: 0.25rem 0 0.6rem;
   }
-  .fc-hint b { color: #d90429; }
+  .fc-hint b { color: var(--red); }
   .fc-sizegroup {
     display: inline-flex; align-items: center; gap: 6px;
-    font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.78rem;
-    text-transform: uppercase; letter-spacing: 0.05em; color: #555;
+    font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft);
   }
-  .fc-sizegroup .fc-btn { padding: 3px 9px; }
+  .fc-sizegroup .fc-btn { padding: 0.22rem 0.6rem; }
   kbd {
-    background: #111; color: #f4f1ea; padding: 2px 6px; border-radius: 3px; font-family: monospace;
+    background: var(--ink); color: var(--paper); padding: 2px 6px; border-radius: 3px; font-family: monospace;
   }
 
   /* === Riepilogo scatole (ponte di carta) === */
   .fc-summary {
-    background: #fff;
-    border: 2px dashed #d90429;
-    padding: 10px 12px;
-    font-size: 0.85rem;
-    margin: 10px 0;
+    background: var(--paper);
+    border: 1.5px dashed var(--red);
+    padding: 0.8rem 1rem;
+    font-size: 0.86rem;
+    margin: 0.75rem 0;
     white-space: pre-wrap;
     user-select: text;
     max-height: 260px;
@@ -233,11 +330,11 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--cardw), 1fr));
     gap: 10px;
-    margin: 14px 0;
+    margin: 1rem 0;
   }
   .fc-card {
-    border: 2px solid #111;
-    background: #fff;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
     min-height: calc(var(--cardw) * 0.85);
     padding: 10px 6px 6px;
     position: relative;
@@ -246,33 +343,32 @@
   }
   .fc-card .num {
     position: absolute; top: 3px; left: 6px;
-    font-family: 'Dosis', sans-serif; font-weight: 700; color: #d90429; font-size: 0.75rem;
+    font-family: 'Dosis', sans-serif; font-weight: 700; color: var(--red); font-size: 0.75rem;
   }
   .fc-card .hanzi, .fc-quizcard .hanzi { font-family: 'LXGW WenKai GB', serif; }
   .fc-card .pinyin, .fc-quizcard .pinyin { font-family: 'Noto Sans SC', sans-serif; font-weight: 500; }
   .fc-card .ital, .fc-quizcard .ital { font-family: 'Dosis', sans-serif; }
   .fc-card .hanzi { font-size: calc(var(--cardw) * 0.26); line-height: 1.15; font-weight: 500; }
-  .fc-card .pinyin { color: #333; font-size: clamp(0.72rem, calc(var(--cardw) * 0.10), 1.6rem); }
-  .fc-card .ital { color: #d90429; font-size: clamp(0.7rem, calc(var(--cardw) * 0.095), 1.5rem); }
+  .fc-card .pinyin { color: var(--ink-soft); font-size: clamp(0.72rem, calc(var(--cardw) * 0.10), 1.6rem); }
+  .fc-card .ital { color: var(--red); font-size: clamp(0.7rem, calc(var(--cardw) * 0.095), 1.5rem); }
   .fc-grid.selectable .fc-card { cursor: pointer; }
-  .fc-grid.selectable .fc-card:hover { box-shadow: 3px 3px 0 #111; }
-  .fc-card.sel { background: #111; border-color: #d90429; box-shadow: 4px 4px 0 #d90429; }
-  .fc-card.sel .hanzi { color: #f4f1ea; }
-  .fc-card.sel .pinyin { color: #ccc; }
-  .fc-card.sel .ital { color: #ff6b81; }
+  .fc-grid.selectable .fc-card:hover { box-shadow: 3px 3px 0 var(--ink); }
+  .fc-card.sel { background: var(--ink); border-color: var(--red); box-shadow: 3px 3px 0 var(--red); }
+  .fc-card.sel .hanzi { color: var(--paper); }
+  .fc-card.sel .pinyin { color: rgba(245, 242, 235, 0.75); }
+  .fc-card.sel .ital { color: var(--red-soft); }
 
   /* === Carta da studio ===
      Deroga dichiarata al design system, limitata alla sola carta:
-     bianco reale con micro-gradiente e grana, spigoli 7px, ombra morbida a terra.
-     Pannelli, pulsanti, griglia e piano restano a bordi 2px e ombre dure. */
+     bianco reale con micro-gradiente e grana, spigoli 7px, ombra morbida a terra. */
   #stepQuiz { --qhanzi: 48px; --qpinyin: 19px; --qital: 18px; }
   .fc-preview { --qhanzi: 32px; --qpinyin: 16px; --qital: 15px; }
   .fc-quizcard {
-    border: 2px solid #111;
+    border: 2px solid var(--ink);
     border-radius: 7px;
     background-image: var(--grain), linear-gradient(152deg, #ffffff 0%, #fdfbf7 52%, #f2efe7 100%);
     background-size: 140px 140px, 100% 100%;
-    box-shadow: 0 1px 1px rgba(17,17,17,0.10), 0 2px 5px rgba(17,17,17,0.06);
+    box-shadow: 0 1px 1px rgba(18,18,18,0.10), 0 2px 5px rgba(18,18,18,0.06);
     padding: 15px 18px 12px;
     text-align: center;
     display: flex; flex-direction: column;
@@ -283,9 +379,9 @@
     display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
     font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.66rem;
     text-transform: uppercase; letter-spacing: 0.1em;
-    padding-bottom: 7px; border-bottom: 1px solid rgba(17,17,17,0.16);
+    padding-bottom: 7px; border-bottom: 1px solid rgba(18,18,18,0.16);
   }
-  .fc-face-head .fid { color: #d90429; white-space: nowrap; }
+  .fc-face-head .fid { color: var(--red); white-space: nowrap; }
   .fc-face-head .fbox { color: #8a8580; white-space: nowrap; }
   .fc-face-body {
     flex: 1 1 auto; min-height: 0;
@@ -298,51 +394,51 @@
     transform-origin: center center;
   }
   .fc-fields > div { max-width: 100%; overflow-wrap: anywhere; }
-  .fc-fields .hanzi { font-size: var(--qhanzi); line-height: 1.18; font-weight: 500; color: #111; }
-  .fc-fields .pinyin { color: #333; font-size: var(--qpinyin); line-height: 1.35; }
-  .fc-fields .ital { color: #d90429; font-size: var(--qital); line-height: 1.3; font-weight: 600; }
+  .fc-fields .hanzi { font-size: var(--qhanzi); line-height: 1.18; font-weight: 500; color: var(--ink); }
+  .fc-fields .pinyin { color: var(--ink-soft); font-size: var(--qpinyin); line-height: 1.35; }
+  .fc-fields .ital { color: var(--red); font-size: var(--qital); line-height: 1.3; font-weight: 600; }
   .fc-face-foot {
     flex: 0 0 auto;
     display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-    padding-top: 7px; border-top: 1px solid rgba(17,17,17,0.12);
+    padding-top: 7px; border-top: 1px solid rgba(18,18,18,0.12);
     font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.64rem;
     text-transform: uppercase; letter-spacing: 0.12em;
   }
-  .fc-face-foot .qlabel { color: #d90429; }
+  .fc-face-foot .qlabel { color: var(--red); }
   .fc-face-foot .fside { color: #9a948d; }
 
   /* === Piano di lavoro === */
   .fc-desk {
     position: relative;
-    border: 2px solid #111;
+    border: 2px solid var(--ink);
     padding: 34px 24px 40px;
     display: flex; flex-direction: column; align-items: center;
-    background-color: #e8e4dc;
+    background-color: var(--paper-deep);
     background-image:
       radial-gradient(130% 80% at 50% -10%, rgba(255,255,255,0.6), rgba(255,255,255,0) 62%),
-      repeating-linear-gradient(0deg, rgba(17,17,17,0.042) 0 1px, transparent 1px 26px),
-      repeating-linear-gradient(90deg, rgba(17,17,17,0.042) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(0deg, rgba(18,18,18,0.042) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(18,18,18,0.042) 0 1px, transparent 1px 26px),
       radial-gradient(120% 110% at 50% 45%, #eeeae2 0%, #dcd7cd 100%);
   }
   .fc-desk::before, .fc-desk::after {
     content: ''; position: absolute; width: 15px; height: 15px; pointer-events: none;
   }
-  .fc-desk::before { top: 7px; right: 7px; border-top: 2px solid #d90429; border-right: 2px solid #d90429; }
-  .fc-desk::after { bottom: 7px; left: 7px; border-bottom: 2px solid #111; border-left: 2px solid #111; }
+  .fc-desk::before { top: 7px; right: 7px; border-top: 2px solid var(--red); border-right: 2px solid var(--red); }
+  .fc-desk::after { bottom: 7px; left: 7px; border-bottom: 2px solid var(--ink); border-left: 2px solid var(--ink); }
   .fc-desk-tag {
     position: absolute; top: 7px; left: 10px;
     font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.6rem;
-    text-transform: uppercase; letter-spacing: 0.16em; color: rgba(17,17,17,0.34);
+    text-transform: uppercase; letter-spacing: 0.16em; color: rgba(18,18,18,0.34);
     pointer-events: none;
   }
   .fc-desk-tag::before { content: "▮ "; color: rgba(217,4,41,0.55); }
   .fc-desk-hint {
     margin-top: 28px;
     font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.72rem;
-    text-transform: uppercase; letter-spacing: 0.07em; color: rgba(17,17,17,0.52);
+    text-transform: uppercase; letter-spacing: 0.07em; color: rgba(18,18,18,0.52);
     text-align: center; min-height: 2.2em; max-width: 30em;
   }
-  .fc-desk-hint b { color: #d90429; }
+  .fc-desk-hint b { color: var(--red); }
 
   /* === Mazzo + flip 3D === */
   .fc-card-slot {
@@ -350,23 +446,22 @@
     width: min(100%, 430px);
     height: 300px;
   }
-  /* Ombra a terra: sta fuori dal contesto 3D, così non ruota con la carta */
   .fc-card-slot::before {
     content: '';
     position: absolute; left: 50%; bottom: -15px;
     width: 88%; height: 30px;
     transform: translateX(-50%);
-    background: radial-gradient(50% 50% at 50% 50%, rgba(17,17,17,0.36) 0%, rgba(17,17,17,0.15) 52%, rgba(17,17,17,0) 78%);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(18,18,18,0.36) 0%, rgba(18,18,18,0.15) 52%, rgba(18,18,18,0) 78%);
     z-index: 0; pointer-events: none;
   }
   .fc-card-slot.is-turning::before { animation: fcShadowTurn var(--flip-ms) cubic-bezier(0.4,0.05,0.2,1); }
   .fc-stack-l {
     position: absolute; inset: 0; z-index: 1;
-    border: 2px solid rgba(17,17,17,0.45);
+    border: 2px solid rgba(18,18,18,0.45);
     border-radius: 7px;
     background-image: var(--grain), linear-gradient(152deg, #fdfbf7, #eeeae1);
     background-size: 140px 140px, 100% 100%;
-    box-shadow: 0 1px 2px rgba(17,17,17,0.10);
+    box-shadow: 0 1px 2px rgba(18,18,18,0.10);
     transition: opacity 0.35s ease, transform 0.35s ease;
     pointer-events: none;
   }
@@ -387,7 +482,7 @@
     transform: rotate(-0.6deg);
     transition: transform 0.25s ease;
   }
-  .fc-flip-scene:focus-visible { outline: 3px solid #d90429; outline-offset: 6px; border-radius: 10px; }
+  .fc-flip-scene:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; border-radius: 10px; }
   .fc-flip-scene:active { transform: rotate(-0.2deg) translateY(1px) scale(0.994); }
   @media (hover: hover) {
     .fc-flip-scene:hover { transform: rotate(-0.2deg) translateY(-3px); }
@@ -406,8 +501,6 @@
   }
   .fc-flip-inner.is-flipped { transform: rotateY(180deg); }
   .fc-flip-inner.no-anim { transition: none; }
-  /* Facce sovrapposte nella stessa cella griglia: altezza certa, nessun collasso.
-     translateZ di 1px = spessore fisico, evita il lampo a 90°. */
   .fc-flip-face {
     grid-area: 1 / 1;
     width: 100%; height: 100%;
@@ -418,7 +511,7 @@
   .fc-flip-back { transform: rotateY(180deg) translateZ(1px); }
   .fc-flip-back .fc-fields .ctx { color: #6d6862; }
   .fc-flip-back .fc-fields .new {
-    color: #d90429;
+    color: var(--red);
     border-bottom: 2px solid rgba(217,4,41,0.5);
     padding-bottom: 2px;
   }
@@ -462,47 +555,57 @@
   .fc-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
   .fc-preview .fc-quizcard { height: 240px; }
   .fc-stats {
-    font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.85rem;
-    text-transform: uppercase; letter-spacing: 0.06em; color: #555;
+    font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft);
     display: flex; gap: 14px; flex-wrap: wrap;
   }
-  .fc-stats b { color: #d90429; }
+  .fc-stats b { color: var(--red); }
   .fc-hidden { display: none; }
 
   /* === Sezione didattica collassabile === */
-  details.fc-details { background: #fff; border: 2px solid #111; padding: 1.2rem; margin-bottom: 20px; }
+  details.fc-details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ink);
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
   details.fc-details summary {
     font-family: 'Dosis', sans-serif;
     font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.03em; cursor: pointer; color: #111;
+    letter-spacing: 0.04em; cursor: pointer; color: var(--ink);
+    display: flex; align-items: center; gap: 0.55rem;
   }
-  details.fc-details summary::before { content: "▮ "; color: #d90429; }
+  details.fc-details summary::before { content: "■"; color: var(--red); font-size: 0.72rem; }
   details.fc-details[open] summary { margin-bottom: 1rem; }
-  details.fc-details p { font-size: 0.92rem; margin-bottom: 10px; }
-  details.fc-details ul { margin: 0 0 10px 1.2rem; font-size: 0.88rem; }
-  details.fc-details a { color: #d90429; }
-  .leit-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin: 14px 0 4px; }
+  details.fc-details p { font-size: 0.94rem; margin-bottom: 0.75rem; max-width: 74ch; }
+  details.fc-details ul { margin: 0 0 0.75rem 1.2rem; font-size: 0.88rem; }
+  details.fc-details a { color: var(--red); }
+  .leit-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin: 0.9rem 0 0.35rem; }
   .leit-box {
-    border: 2px solid #111; background: #fff; padding: 10px 14px; text-align: center;
+    border: 1.5px solid var(--ink); background: var(--paper); padding: 10px 14px; text-align: center;
     font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.85rem; text-transform: uppercase;
   }
-  .leit-box small { display: block; font-weight: 600; font-size: 0.68rem; color: #666; text-transform: none; }
-  .leit-box.grad { background: #111; color: #f4f1ea; }
-  .leit-box.grad small { color: #bbb; }
-  .leit-arrow { color: #d90429; font-weight: 700; align-self: center; font-size: 1.3rem; }
-  .leit-back { color: #d90429; font-family: 'Dosis', sans-serif; font-weight: 600; font-size: 0.85rem; margin: 4px 0 12px; }
+  .leit-box small { display: block; font-weight: 600; font-size: 0.68rem; color: var(--ink-muted); text-transform: none; }
+  .leit-box.grad { background: var(--ink); color: var(--paper); }
+  .leit-box.grad small { color: rgba(245, 242, 235, 0.72); }
+  .leit-arrow { color: var(--red); font-weight: 700; align-self: center; font-size: 1.3rem; }
+  .leit-back { color: var(--red); font-family: 'Dosis', sans-serif; font-weight: 700; font-size: 0.85rem; margin: 0.35rem 0 0.9rem; }
 
   /* === Footer === */
   .page-footer {
-    margin-top: 3rem; padding-top: 1.2rem; border-top: 2px solid #111;
-    font-size: 0.85rem; color: #555; font-family: 'Dosis', sans-serif; letter-spacing: 0.05em;
+    margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
+    font-size: 0.85rem; color: var(--ink-muted); font-family: 'Dosis', sans-serif; letter-spacing: 0.05em; text-align: center;
   }
-  .page-footer a { color: #d90429; }
+  .page-footer a { color: var(--red); }
 
   /* === Responsive === */
   @media (max-width: 800px) {
-    main { padding: 2rem 1rem; }
-    .page-header { margin: -2rem -1rem 0; }
+    body { padding: 0 0 2.5rem; background: var(--paper); }
+    main { border: none; box-shadow: none; padding: 1.75rem 1.1rem; }
+    .header-band { gap: 0.75rem; padding: 0.55rem 0 0.55rem 0.9rem; }
+    .header-band h1 { font-size: clamp(1.4rem, 5.8vw, 2.05rem); }
+    .header-arrow { --arrow-h: 30px; min-width: calc(var(--head-w) + 12px); }
     .fc-preview { grid-template-columns: 1fr; }
   }
   @media (max-width: 700px) {
@@ -518,7 +621,6 @@
     .fc-card-slot { height: 252px; }
   }
 
-  /* === Rispetto per chi non vuole movimento === */
   @media (prefers-reduced-motion: reduce) {
     .fc-flip-inner, .fc-flip-scene, .fc-stack-l, .fc-btn { transition: none; }
     .fc-card-slot.is-turning .fc-flip-lift,
@@ -532,19 +634,24 @@
 <body>
 
 <main>
-  <header class="page-header">
-    <h1>Flashcard Cinesi</h1>
-    <div class="arrow" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-band">
+      <h1>Flashcard Cinesi</h1>
+      <div class="header-arrow" aria-hidden="true"></div>
+    </div>
+    <div class="header-rule" aria-hidden="true"></div>
+    <p class="tagline">
+      <strong>Flashcard Cinesi</strong> — Qui il cinese si studia come con un quaderno di carta: hanzi, pinyin e significato,
+      una carta alla volta, con il metodo Leitner a fare da ritmo. Le carte si girano con un tocco, come schedine vere
+      appoggiate sul piano. È un tool aperto che non ti chiede niente e non ti segue: niente server, niente tracking,
+      niente account. Solo il piacere di imparare, con calma.
+    </p>
   </header>
-  <div class="header-rule" aria-hidden="true"></div>
-  <p class="tagline">
-    <strong>Flashcard Cinesi</strong> — Qui il cinese si studia come con un quaderno di carta: hanzi, pinyin e significato,
-    una carta alla volta, con il metodo Leitner a fare da ritmo. Le carte si girano con un tocco, come schedine vere
-    appoggiate sul piano. È un tool aperto che non ti chiede niente e non ti segue: niente server, niente tracking,
-    niente account. Solo il piacere di imparare, con calma.
-  </p>
 
-  <a href="/" class="back-link">◀ Torna al manifesto</a>
+  <div class="top-bar">
+    <a href="/" class="back-link">◀ Torna al manifesto</a>
+    <span class="page-kicker">Divagazioni · Metodo Leitner</span>
+  </div>
 
   <!-- === Istruzioni === -->
   <div class="group nera">
@@ -671,7 +778,7 @@
     <!-- Passo 1 -->
     <div id="stepSel">
       <h3>1 · Scegli le carte</h3>
-      <p style="font-size:0.88rem; color:#555; margin-bottom:8px;">
+      <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:8px;">
         Click per selezionare/deselezionare · Shift+click per selezionare un intervallo · oppure scrivi gli intervalli qui sotto.
       </p>
       <div class="fc-toolbar">
@@ -698,7 +805,7 @@
     <!-- Passo 2 -->
     <div id="stepType" class="fc-hidden">
       <h3>2 · Che quiz vuoi?</h3>
-      <p style="font-size:0.88rem; color:#555; margin-bottom:8px;">
+      <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:8px;">
         Spunta cosa mostra il <strong>fronte</strong>: il retro avrà tutto, con la risposta evidenziata in rosso.
       </p>
       <div class="fc-toolbar">
@@ -753,8 +860,6 @@
               <div class="fc-stack-l l3" aria-hidden="true"></div>
               <div class="fc-stack-l l2" aria-hidden="true"></div>
               <div class="fc-stack-l l1" aria-hidden="true"></div>
-              <!-- La carta è un bottone vero: focusabile, con nome accessibile che legge il contenuto.
-                   Il pulsante "Gira la carta" a lato è il controllo ridondante. -->
               <div class="fc-flip-scene" id="flipScene" role="button" tabindex="0" aria-pressed="false"
                    aria-label="Carta da studio. Attiva per girarla.">
                 <div class="fc-flip-lift" id="flipLift">
@@ -785,7 +890,7 @@
     <!-- Passo 4 -->
     <div id="stepDone" class="fc-hidden">
       <h3>Mazzo completato!</h3>
-      <p style="margin:10px 0;">Hai laureato <b id="doneCount" style="color:#d90429;">0</b> carte in questa sessione. Il manifesto approva.</p>
+      <p style="margin:10px 0;">Hai laureato <b id="doneCount" style="color:var(--red);">0</b> carte in questa sessione. Il manifesto approva.</p>
       <div class="fc-summary" id="boxSummaryDone"></div>
       <div class="fc-toolbar">
         <button class="fc-btn red" id="btnRestart">Ricomincia con la stessa selezione</button>
@@ -870,8 +975,7 @@ const LIBS = {
   amministrazione: 'data/amministrazione.json',
   tecnologia: 'data/tecnologia.json'
 };
-/* Memoria Leitner: vive SOLO nella pagina aperta. Niente disco, niente server. */
-const boxMemory = {};   // libreria -> { idCarta: numeroScatola }
+const boxMemory = {};
 const state = {
   lib: 'hsk1',
   meta: null,
@@ -887,16 +991,14 @@ const state = {
 };
 const $ = id => document.getElementById(id);
 const FIELDS = ['hanzi', 'pinyin', 'italiano'];
-const FLIP_MS = 560;          /* allineato a --flip-ms nel CSS */
+const FLIP_MS = 560;
 const DEAL_MS = 340;
 let turnTimer = null, dealTimer = null, resizeRaf = null;
 
-/* ================= Leitner ================= */
 function boxOf(id) { return state.boxes[id] || 1; }
 function setBox(id, b) { state.boxes[id] = b; }
 function allSeen() { return state.deck.every(c => state.seenThisPass.has(c.id)); }
 
-/* ================= Librerie ================= */
 async function loadLib(name) {
   state.lib = name;
   document.querySelectorAll('#libBar .fc-btn').forEach(b =>
@@ -919,12 +1021,11 @@ async function loadLib(name) {
     state.sel = new Set();
     renderExp(); renderSel();
     $('libMeta').innerHTML =
-      '<span style="color:#d90429;">ERRORE caricando "' + name + '": ' + err.message +
+      '<span style="color:var(--red);">ERRORE caricando "' + name + '": ' + err.message +
       ' — controlla che data/' + name + '.json esista e sia JSON valido.</span>';
   }
 }
 
-/* ================= Rendering quadrati ================= */
 function cardInner(card, withNum) {
   let h = withNum ? '<span class="num">' + card.id + '</span>' : '';
   if (state.show.hanzi)    h += '<div class="hanzi" lang="zh-Hans">' + card.hanzi + '</div>';
@@ -949,7 +1050,6 @@ function refreshSelClasses() {
   updateSelCount();
 }
 
-/* ================= Selezione interattiva ================= */
 $('gridSel').addEventListener('click', e => {
   const el = e.target.closest('.fc-card');
   if (!el) return;
@@ -996,12 +1096,9 @@ $('randBtn').onclick = () => {
   refreshSelClasses();
 };
 
-/* ================= Facce della carta ================= */
 function questionFields() {
   return FIELDS.filter(f => document.querySelector('.qField[data-f="' + f + '"]').checked);
 }
-/* newFields: campi che erano nascosti sul fronte → evidenziati in rosso sul retro.
-   Gli altri restano in grigio come contesto: la domanda si rilegge insieme alla risposta. */
 function fieldsHTML(card, fields, newFields) {
   const cls = f => newFields ? (newFields.includes(f) ? ' new' : ' ctx') : '';
   let h = '';
@@ -1020,15 +1117,13 @@ function faceHTML(card, isBack, q, metaRight) {
            '<span class="fside">' + (isBack ? 'retro' : 'fronte') + '</span></div>';
 }
 
-/* Auto-fit: la carta ha dimensione fissa, il testo si scala se non entra.
-   offsetHeight/clientHeight sono valori di layout: immuni al rotateY del flip. */
 function fitFace(face) {
   const body = face.querySelector('.fc-face-body');
   const fields = face.querySelector('.fc-fields');
   if (!body || !fields) return;
   const avail = body.clientHeight;
   const h = fields.offsetHeight;
-  if (avail <= 0 || h <= 0) return;           /* pannello nascosto: non toccare */
+  if (avail <= 0 || h <= 0) return;
   const k = h > avail ? Math.max(0.35, avail / h) : 1;
   fields.style.transform = k < 1 ? 'scale(' + k.toFixed(4) + ')' : '';
 }
@@ -1048,7 +1143,6 @@ function renderPreview() {
 }
 document.querySelectorAll('.qField').forEach(cb => cb.addEventListener('change', renderPreview));
 
-/* ================= Ancoraggio visivo ================= */
 function portaAllaCard() {
   const layout = document.querySelector('.fc-quizlayout');
   if (!layout) return;
@@ -1068,12 +1162,11 @@ function rispostaInVista() {
   }
 }
 
-/* ================= Effetti della carta ================= */
 function fxTurn() {
   const slot = $('cardSlot');
   clearTimeout(dealTimer); slot.classList.remove('is-dealing');
   clearTimeout(turnTimer); slot.classList.remove('is-turning');
-  void slot.offsetWidth;                       /* reflow: l'animazione riparte da zero */
+  void slot.offsetWidth;
   slot.classList.add('is-turning');
   turnTimer = setTimeout(() => slot.classList.remove('is-turning'), FLIP_MS + 60);
 }
@@ -1126,7 +1219,6 @@ function syncFlipUI() {
                : 'Tocca la carta per rigirarla e rivedere la risposta');
 }
 
-/* ================= Quiz: motore Leitner ================= */
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1137,8 +1229,7 @@ function shuffle(arr) {
 function currentCard() { return state.deck[state.idx]; }
 function removeCurrent() { state.deck.splice(state.idx, 1); }
 function reinsertAhead(card, gap) {
-  const pos = (gap === 'end') ? state.deck.length
-                              : Math.min(state.idx + gap, state.deck.length);
+  const pos = (gap === 'end') ? state.deck.length : Math.min(state.idx + gap, state.deck.length);
   state.deck.splice(pos, 0, card);
 }
 function startQuiz() {
@@ -1149,10 +1240,7 @@ function startQuiz() {
     return;
   }
   state.deck = shuffle(pool.map(c => c));
-  state.idx = 0;
-  state.round = 1;
-  state.lastId = null;
-  state.gradThisRun = 0;
+  state.idx = 0; state.round = 1; state.lastId = null; state.gradThisRun = 0;
   state.seenThisPass = new Set();
   showStep('stepQuiz');
   showCard();
@@ -1162,8 +1250,6 @@ function showCard() {
   const card = currentCard();
   state.seenThisPass.add(card.id);
 
-  /* Reset istantaneo del flip: con la transizione attiva si vedrebbe il retro
-     della carta nuova (spoiler) o il mirrored della vecchia. */
   const inner = $('flipInner');
   inner.classList.add('no-anim');
   inner.classList.remove('is-flipped');
@@ -1175,31 +1261,19 @@ function showCard() {
   $('quizQ').innerHTML = faceHTML(card, false, q, meta);
   $('quizA').innerHTML = faceHTML(card, true, q, meta);
 
-  setEsiti(false);
-  syncFlipUI();
-  updateStack();
-  updateStats();
-  fitAll();
-  fxDeal();
-  portaAllaCard();
+  setEsiti(false); syncFlipUI(); updateStack(); updateStats(); fitAll(); fxDeal(); portaAllaCard();
 }
 function reveal() {
   if (state.revealed) return;
   state.revealed = true;
   $('flipInner').classList.add('is-flipped');
-  fxTurn();
-  setEsiti(true);
-  syncFlipUI();
-  rispostaInVista();
+  fxTurn(); setEsiti(true); syncFlipUI(); rispostaInVista();
 }
 function toggleFlip() {
   if (!currentCard()) return;
   if (!state.revealed) { reveal(); return; }
-  /* A risposta già vista si rigira liberamente, come una carta vera:
-     lo stato Leitner non cambia. */
   $('flipInner').classList.toggle('is-flipped');
-  fxTurn();
-  syncFlipUI();
+  fxTurn(); syncFlipUI();
 }
 function advanceAfterChange() {
   if (state.deck.length === 0) { finishQuiz(); return; }
@@ -1212,19 +1286,13 @@ function reshuffleDeck() {
   if (state.deck.length > 1 && state.deck[0].id === state.lastId) {
     [state.deck[0], state.deck[1]] = [state.deck[1], state.deck[0]];
   }
-  state.idx = 0;
-  state.round++;
-  state.seenThisPass = new Set();
+  state.idx = 0; state.round++; state.seenThisPass = new Set();
   showCard();
 }
 function answerWrong() {
   const c = currentCard();
   if (!c || !state.revealed) return;
-  state.lastId = c.id;
-  setBox(c.id, 1);
-  removeCurrent();
-  reinsertAhead(c, 4);
-  advanceAfterChange();
+  state.lastId = c.id; setBox(c.id, 1); removeCurrent(); reinsertAhead(c, 4); advanceAfterChange();
 }
 function answerRight() {
   const c = currentCard();
@@ -1232,23 +1300,14 @@ function answerRight() {
   state.lastId = c.id;
   const nb = boxOf(c.id) + 1;
   removeCurrent();
-  if (nb > 3) {
-    setBox(c.id, 4);
-    state.gradThisRun++;
-  } else {
-    setBox(c.id, nb);
-    reinsertAhead(c, nb === 2 ? 12 : 'end');
-  }
+  if (nb > 3) { setBox(c.id, 4); state.gradThisRun++; }
+  else { setBox(c.id, nb); reinsertAhead(c, nb === 2 ? 12 : 'end'); }
   advanceAfterChange();
 }
 function answerKnown() {
   const c = currentCard();
   if (!c) return;
-  state.lastId = c.id;
-  setBox(c.id, 4);
-  state.gradThisRun++;
-  removeCurrent();
-  advanceAfterChange();
+  state.lastId = c.id; setBox(c.id, 4); state.gradThisRun++; removeCurrent(); advanceAfterChange();
 }
 function finishQuiz() {
   clearTimeout(turnTimer); clearTimeout(dealTimer);
@@ -1266,12 +1325,9 @@ function updateStats() {
     const b = boxOf(c.id);
     if (b === 1) s1++; else if (b === 2) s2++; else if (b === 3) s3++;
   });
-  $('stS1').textContent = s1;
-  $('stS2').textContent = s2;
-  $('stS3').textContent = s3;
+  $('stS1').textContent = s1; $('stS2').textContent = s2; $('stS3').textContent = s3;
 }
 
-/* ================= Riepilogo scatole (ponte di carta) ================= */
 function renderSummary(el) {
   const lines = [];
   for (let b = 1; b <= 3; b++) {
@@ -1286,12 +1342,8 @@ function renderSummary(el) {
 }
 function toggleSummary(divId) {
   const d = $(divId);
-  if (d.classList.contains('fc-hidden')) {
-    renderSummary(d);
-    d.classList.remove('fc-hidden');
-  } else {
-    d.classList.add('fc-hidden');
-  }
+  if (d.classList.contains('fc-hidden')) { renderSummary(d); d.classList.remove('fc-hidden'); }
+  else { d.classList.add('fc-hidden'); }
 }
 $('btnSummarySel').onclick  = () => toggleSummary('boxSummarySel');
 $('btnSummaryQuiz').onclick = () => toggleSummary('boxSummaryQuiz');
@@ -1301,7 +1353,6 @@ $('btnResetBoxes').onclick  = () => {
   $('selMsg').textContent = 'Scatole azzerate per questa libreria (solo memoria della pagina).';
 };
 
-/* ================= Navigazione passi ================= */
 function showStep(id) {
   ['stepSel', 'stepType', 'stepQuiz', 'stepDone'].forEach(s =>
     $(s).classList.toggle('fc-hidden', s !== id));
@@ -1311,14 +1362,15 @@ function resetQuizSteps() { showStep('stepSel'); $('selMsg').textContent = ''; }
 
 $('selDone').onclick = () => {
   if (state.sel.size === 0) { $('selMsg').textContent = 'Seleziona almeno una carta prima di continuare.'; return; }
-  $('selMsg').textContent = '';
-  showStep('stepType');
-  renderPreview();
+  $('selMsg').textContent = ''; showStep('stepType'); renderPreview();
 };
 $('backToSel').onclick = () => showStep('stepSel');
 $('startQuiz').onclick = startQuiz;
 $('btnReveal').onclick = toggleFlip;
 $('flipScene').addEventListener('click', toggleFlip);
+$('flipScene').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+});
 $('btnWrong').onclick = answerWrong;
 $('btnRight').onclick = answerRight;
 $('btnKnown').onclick = answerKnown;
@@ -1326,47 +1378,37 @@ $('btnQuit').onclick = () => resetQuizSteps();
 $('btnRestart').onclick = startQuiz;
 $('btnReselect').onclick = () => resetQuizSteps();
 
-/* ================= Scorciatoie da tastiera ================= */
 document.addEventListener('keydown', e => {
   if ($('stepQuiz').classList.contains('fc-hidden')) return;
   const t = e.target;
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-  if (e.repeat) return;                      /* niente raffiche tenendo premuto */
+  if (e.repeat) return;
   if (e.key === 'Enter') {
-    if (t && t.tagName === 'BUTTON') return; /* il pulsante col focus si attiva da solo */
-    e.preventDefault();
-    toggleFlip();
-    return;
+    if (t && (t.tagName === 'BUTTON' || t.id === 'flipScene')) return;
+    e.preventDefault(); toggleFlip(); return;
   }
   if (t && t.tagName === 'BUTTON') t.blur();
   if (e.code === 'Space') {
+    if (t && t.id === 'flipScene') return;
     e.preventDefault();
     if (!state.revealed) reveal(); else answerRight();
   } else if (e.key === 'ArrowRight' || e.key === 'x' || e.key === 'X') {
     if (!state.revealed) return;
-    e.preventDefault();
-    answerWrong();
+    e.preventDefault(); answerWrong();
   } else if (e.key === 'l' || e.key === 'L') {
-    e.preventDefault();
-    answerKnown();
+    e.preventDefault(); answerKnown();
   }
 });
 
-/* ================= Toolbar generali ================= */
 document.querySelectorAll('.tgField').forEach(cb =>
-  cb.addEventListener('change', () => {
-    state.show[cb.dataset.f] = cb.checked;
-    renderExp(); renderSel();
-  }));
+  cb.addEventListener('change', () => { state.show[cb.dataset.f] = cb.checked; renderExp(); renderSel(); }));
 function setSize(px) {
   state.cardw = Math.max(100, Math.min(220, px));
-  document.querySelectorAll('.fc-grid').forEach(g =>
-    g.style.setProperty('--cardw', state.cardw + 'px'));
+  document.querySelectorAll('.fc-grid').forEach(g => g.style.setProperty('--cardw', state.cardw + 'px'));
 }
 $('sizeMinus').onclick = () => setSize(state.cardw - 20);
 $('sizePlus').onclick  = () => setSize(state.cardw + 20);
 
-/* ================= Dimensioni caratteri del quiz ================= */
 const QSIZE_DEFAULT = { hanzi: 48, pinyin: 19, ital: 18 };
 const qsize = { hanzi: 48, pinyin: 19, ital: 18 };
 function applyQSize() {
@@ -1384,37 +1426,29 @@ qbind('qHanzi',  'hanzi',  6, 24, 120);
 qbind('qPinyin', 'pinyin', 2, 12, 48);
 qbind('qItal',   'ital',   2, 12, 48);
 $('qSizeReset').onclick = () => {
-  qsize.hanzi = QSIZE_DEFAULT.hanzi;
-  qsize.pinyin = QSIZE_DEFAULT.pinyin;
-  qsize.ital = QSIZE_DEFAULT.ital;
+  qsize.hanzi = QSIZE_DEFAULT.hanzi; qsize.pinyin = QSIZE_DEFAULT.pinyin; qsize.ital = QSIZE_DEFAULT.ital;
   applyQSize();
 };
 applyQSize();
 
-/* ================= Tab e librerie ================= */
 $('tabExp').onclick = () => {
-  $('panelExp').classList.remove('fc-hidden');
-  $('panelQuiz').classList.add('fc-hidden');
+  $('panelExp').classList.remove('fc-hidden'); $('panelQuiz').classList.add('fc-hidden');
   $('tabExp').classList.add('active'); $('tabQuiz').classList.remove('active');
 };
 $('tabQuiz').onclick = () => {
-  $('panelQuiz').classList.remove('fc-hidden');
-  $('panelExp').classList.add('fc-hidden');
+  $('panelQuiz').classList.remove('fc-hidden'); $('panelExp').classList.add('fc-hidden');
   $('tabQuiz').classList.add('active'); $('tabExp').classList.remove('active');
-  renderSel();
-  requestAnimationFrame(fitAll);
+  renderSel(); requestAnimationFrame(fitAll);
 };
 document.querySelectorAll('#libBar .fc-btn').forEach(b =>
   b.addEventListener('click', () => loadLib(b.dataset.lib)));
 
-/* ================= Ricalcolo su resize e a font caricati ================= */
 window.addEventListener('resize', () => {
   if (resizeRaf) cancelAnimationFrame(resizeRaf);
   resizeRaf = requestAnimationFrame(fitAll);
 });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 
-/* ================= Avvio ================= */
 loadLib('hsk1');
 </script>
 
